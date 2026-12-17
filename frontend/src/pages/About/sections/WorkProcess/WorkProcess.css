@@ -143,6 +143,26 @@
     --wp-tab: 44px;
   }
 
+  .wp-stack.is-pinned-deck {
+    height: 520px;
+    margin: 0 -10px;
+    padding: 8px 10px 22px;
+  }
+
+  .wp-stack.is-pinned-deck .wp-viewport {
+    height: 490px;
+  }
+
+  .wp-stack.is-pinned-deck .wp-card {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .wp-stack.is-pinned-deck .wp-body {
+    height: 100%;
+    grid-template-rows: 195px 1fr;
+  }
+
   .wp-card {
     height: auto;
     min-height: 480px;
@@ -155,7 +175,7 @@
 
   .wp-body {
     grid-template-columns: 1fr;
-    grid-template-rows: 220px auto;
+    grid-template-rows: 210px auto;
     height: auto;
   }
 
@@ -166,22 +186,24 @@
 
   .wp-content {
     align-self: start;
-    padding: 18px 20px 24px;
+    padding: 16px 18px 22px;
   }
 
   .wp-eyebrow {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--accent);
   }
 
   .wp-title {
-    font-size: 22px;
+    font-size: 21px;
+    margin-bottom: 10px;
   }
 
   .wp-text {
-    font-size: 15px;
-    line-height: 1.65;
+    font-size: 14.5px;
+    line-height: 1.6;
   }
 }

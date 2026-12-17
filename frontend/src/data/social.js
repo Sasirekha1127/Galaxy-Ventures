@@ -5,4 +5,3 @@ const facebook = { icon: 'fa-facebook-f', href: '#' };
 
 export const companySocials = [whatsapp, instagram, facebook];
 export const teamSocials = [whatsapp, instagram, facebook];
-export const contactSocials = [whatsapp, instagram, facebook];

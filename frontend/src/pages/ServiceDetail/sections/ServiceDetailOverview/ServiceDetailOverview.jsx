@@ -52,6 +52,11 @@ export default function ServiceDetailOverview({ service }) {
                 <span className="sd-media-badge__num">{service.number}</span>
                 <span className="sd-media-badge__cat">{service.category}</span>
               </div>
+              <div className="sd-mobile-enquiry d-lg-none">
+                <ThemeButton onClick={() => openEnquiry?.(service.title)}>
+                  Enquire Now
+                </ThemeButton>
+              </div>
             </div>
 
             <div className="sd-intro mb-40">
@@ -104,7 +109,7 @@ export default function ServiceDetailOverview({ service }) {
 
           <aside className="col-lg-4">
             <div className="sd-sticky-sidebar" ref={sidebarRef}>
-              <div className="sd-summary-card mb-20">
+              <div className="sd-summary-card d-none d-lg-block mb-20">
                 <div className="sd-summary-actions">
                   <ThemeButton onClick={() => openEnquiry?.(service.title)}>
                     Enquire Now

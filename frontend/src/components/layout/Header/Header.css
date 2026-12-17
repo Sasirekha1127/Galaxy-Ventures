@@ -134,13 +134,13 @@
     text-align: left;
     position: fixed;
     top: 0;
-    left: -340px;
-    width: min(320px, 86vw);
+    left: -360px;
+    width: min(340px, 88vw);
     height: 100%;
     height: 100dvh;
     -webkit-transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    padding: 22px 20px 26px;
+    padding: 20px 18px 22px;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -241,19 +241,20 @@
     display: none;
   }
   .header-navigation .theme-nav-button {
-    margin-top: 18px;
+    margin-top: 16px;
+    margin-bottom: 20px;
   }
   .header-navigation .theme-nav-button .theme-btn {
     width: 100%;
     justify-content: center;
-    padding: 14px 24px;
+    padding: 13px 22px;
   }
   .header-navigation .navbar-toggler {
     display: block;
   }
   .header-navigation .theme-menu-bottom {
     margin-top: auto;
-    padding: 18px;
+    padding: 16px 15px;
     border-radius: 18px;
     background-color: var(--gray-color, #F5F7FA);
     border: 1px solid var(--border-color);
@@ -262,18 +263,19 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-bottom: 14px;
-    margin-bottom: 14px;
+    padding-bottom: 13px;
+    margin-bottom: 13px;
     border-bottom: 1px solid var(--border-color);
   }
   .header-navigation .theme-menu-info p {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     margin: 0;
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--text-color);
     line-height: 1.4;
+    min-width: 0;
   }
   .header-navigation .theme-menu-info i {
     color: var(--primary-color);
@@ -282,8 +284,12 @@
   }
   .header-navigation .theme-menu-info a {
     color: var(--heading-color);
+    font-size: clamp(12px, 3.3vw, 13.5px);
     font-weight: 600;
-    word-break: break-word;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .header-navigation .theme-menu-bottom h5 {
     font-size: 14px;
@@ -323,6 +329,36 @@
     background-color: var(--primary-color);
     border-color: var(--primary-color);
     color: var(--white-color);
+  }
+}
+
+@media screen and (max-width: 575.98px) {
+  .header-navigation .theme-nav-menu {
+    padding: 18px 16px 20px;
+  }
+  .header-navigation .theme-menu-top {
+    padding-bottom: 14px;
+  }
+  .header-navigation .theme-nav-menu .main-menu {
+    margin-top: 16px;
+  }
+  .header-navigation .theme-nav-menu .main-menu ul {
+    gap: 6px;
+  }
+  .header-navigation .theme-nav-menu .main-menu ul li a {
+    padding: 11px 14px;
+    font-size: 15px;
+  }
+  .header-navigation .theme-nav-button {
+    margin-top: 14px;
+    margin-bottom: 16px;
+  }
+  .header-navigation .theme-nav-button .theme-btn {
+    padding: 12px 20px;
+    font-size: 14.5px;
+  }
+  .header-navigation .theme-menu-bottom {
+    padding: 14px;
   }
 }
 

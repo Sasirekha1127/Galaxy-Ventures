@@ -126,38 +126,84 @@
 }
 
 @media screen and (max-width: 1199.98px) {
+  .renvia-exterior-reveal .reveal-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 76px;
+    background: linear-gradient(180deg, #0d1f36 0%, #142d4e 100%);
+  }
+
+  .renvia-exterior-reveal .reveal-slide-media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 52vh;
+    flex: none;
+    background-color: #0d1f36;
+  }
+
+  .renvia-exterior-reveal .reveal-slide-media::after {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 45, 78, 0.05) 0%,
+      rgba(20, 45, 78, 0.22) 100%
+    );
+  }
+
+  .renvia-exterior-reveal .reveal-slide-media img {
+    object-fit: contain;
+  }
+
+  .renvia-exterior-reveal .reveal-slide-overlay {
+    position: relative;
+    inset: auto;
+    display: block;
+    flex: none;
+    padding: 28px 0 36px;
+  }
+
+  .renvia-exterior-reveal .reveal-slide-meta {
+    padding-right: 72px;
+  }
+
   .renvia-exterior-reveal .reveal-slide-title {
-    font-size: 40px;
+    font-size: 34px;
   }
 }
 
 @media (max-width: 767.98px) {
+  .renvia-exterior-reveal .reveal-slide {
+    padding-top: 68px;
+  }
+
   .renvia-exterior-reveal .reveal-slide-overlay {
-    padding: 0 0 38px;
+    padding: 22px 0 28px;
   }
 
   .renvia-exterior-reveal .reveal-slide-meta {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 12px;
+    padding-right: 68px;
   }
 
   .renvia-exterior-reveal .reveal-slide-tag {
     font-size: 11px;
     letter-spacing: 1.8px;
     padding: 6px 14px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .renvia-exterior-reveal .reveal-slide-title {
-    font-size: 28px;
+    font-size: 25px;
     line-height: 1.22;
     margin-bottom: 8px;
   }
 
   .renvia-exterior-reveal .reveal-slide-caption {
-    font-size: 15px;
-    line-height: 24px;
+    font-size: 14.5px;
+    line-height: 22px;
   }
 
   .renvia-exterior-reveal .reveal-slide-counter strong {
