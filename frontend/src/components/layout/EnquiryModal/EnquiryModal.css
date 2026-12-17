@@ -44,11 +44,9 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(20, 45, 78, 0.12) 0%,
-    rgba(20, 45, 78, 0.28) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(20, 45, 78, 0.12) 0%,
+      rgba(20, 45, 78, 0.28) 100%);
   pointer-events: none;
 }
 
@@ -65,12 +63,10 @@
 .enq-media__sheen {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.18) 50%,
-    transparent 70%
-  );
+  background: linear-gradient(115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 70%);
   transform: translateX(-120%);
   animation: enqSheen 1.2s ease-out 0.35s forwards;
   pointer-events: none;
@@ -114,6 +110,7 @@
   cursor: pointer;
   transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
 }
+
 .enq-close:hover {
   background: var(--enq-accent);
   border-color: var(--enq-accent);
@@ -128,13 +125,19 @@
   gap: 12px 14px;
   margin-bottom: 16px;
 }
+
 .enq-field {
   opacity: 0;
   transform: translateY(14px);
   animation: enqFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(0.18s + var(--i, 0) * 0.045s) forwards;
 }
+
 .enq-field--full {
   grid-column: 1 / -1;
+}
+
+.enq-field--reveal {
+  animation: enqFieldIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .enq-field label {
@@ -144,6 +147,7 @@
   font-weight: 600;
   color: var(--enq-ink);
 }
+
 .enq-opt {
   font-weight: 400;
   font-size: 11.5px;
@@ -164,14 +168,17 @@
   outline: none;
   transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
 }
+
 .enq-field textarea {
   resize: vertical;
   min-height: 58px;
 }
+
 .enq-field input::placeholder,
 .enq-field textarea::placeholder {
   color: #9aa6b4;
 }
+
 .enq-field input:focus,
 .enq-field select:focus,
 .enq-field textarea:focus {
@@ -199,10 +206,12 @@
   animation: enqFieldIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(0.18s + var(--i, 0) * 0.045s) forwards;
   transition: background-color 0.25s, gap 0.25s, transform 0.25s;
 }
+
 .enq-btn:hover {
   background: var(--enq-ink);
   gap: 14px;
 }
+
 .enq-btn--block {
   width: 100%;
 }
@@ -213,6 +222,7 @@
   text-align: center;
   animation: enqFieldIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
 .enq-success__icon {
   display: inline-grid;
   place-items: center;
@@ -224,17 +234,20 @@
   color: #fff;
   font-size: 24px;
 }
+
 .enq-success h4 {
   margin: 0 0 10px;
   font-size: 24px;
   color: var(--enq-ink);
 }
+
 .enq-success p {
   max-width: 420px;
   margin: 0 auto 26px;
   line-height: 1.7;
   color: var(--enq-text);
 }
+
 .enq-success .enq-btn {
   opacity: 1;
   transform: none;
@@ -243,8 +256,13 @@
 
 /* Keyframes */
 @keyframes enqBackdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes enqModalIn {
@@ -252,6 +270,7 @@
     opacity: 0;
     transform: translateY(24px) scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -259,8 +278,13 @@
 }
 
 @keyframes enqMediaReveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes enqImgCrossfade {
@@ -268,6 +292,7 @@
     opacity: 0.4;
     transform: scale(1.08);
   }
+
   to {
     opacity: 1;
     transform: scale(1.02);
@@ -275,12 +300,19 @@
 }
 
 @keyframes enqImgDrift {
-  from { transform: scale(1.02) translateY(0); }
-  to { transform: scale(1.09) translateY(-1.5%); }
+  from {
+    transform: scale(1.02) translateY(0);
+  }
+
+  to {
+    transform: scale(1.09) translateY(-1.5%);
+  }
 }
 
 @keyframes enqSheen {
-  to { transform: translateX(140%); }
+  to {
+    transform: translateX(140%);
+  }
 }
 
 @keyframes enqFieldIn {
@@ -297,11 +329,13 @@
     max-width: 540px;
     overflow-y: auto;
   }
+
   .enq-media {
     height: 170px;
     clip-path: none;
     animation: none;
   }
+
   .enq-main {
     max-height: none;
     overflow-y: visible;
@@ -313,12 +347,14 @@
   .enq-media {
     height: 145px;
   }
+
   .enq-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .enq-backdrop,
   .enq-modal,
   .enq-media,

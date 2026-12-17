@@ -6,6 +6,8 @@ import { ScrollSmoother } from '../../../utils/gsap';
 import BrandWordmark from '../../common/BrandWordmark/BrandWordmark';
 import './EnquiryModal.css';
 
+const OTHER_SERVICE_OPTION = 'Others';
+
 const SERVICE_OPTIONS = [
   'Complete Property Management',
   ...services.map((service) => service.title),
@@ -18,6 +20,7 @@ const createInitialForm = (defaultService = '') => ({
   district: 'Coimbatore',
   city: '',
   service: SERVICE_OPTIONS.includes(defaultService) ? defaultService : SERVICE_OPTIONS[0],
+  customService: '',
   message: '',
 });
 
@@ -45,17 +48,28 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
 
   if (!open) return null;
 
-  const activeService = services.find((item) => item.title === form.service);
+  const dropdownServices = [...SERVICE_OPTIONS, OTHER_SERVICE_OPTION];
+  const isOtherSelected = form.service === OTHER_SERVICE_OPTION;
+
+  const activeServiceTitle = isOtherSelected ? defaultService : form.service;
+  const activeService = services.find((item) => item.title === activeServiceTitle);
   const asideImage = activeService?.image || defaultEnquiryImage;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'service' && value !== OTHER_SERVICE_OPTION ? { customService: '' } : {}),
+    }));
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    setSubmittedInfo({ ...form });
+    const resolvedService = isOtherSelected
+      ? form.customService.trim() || OTHER_SERVICE_OPTION
+      : form.service;
+    setSubmittedInfo({ ...form, service: resolvedService });
     setForm(createInitialForm(defaultService));
   };
 
@@ -111,7 +125,7 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
               <h4>Enquiry Received</h4>
               <p>
                 Thank you, {submittedInfo.name}. Your enquiry for{' '}
-                <strong>{submittedInfo.service}</strong> ({submittedInfo.location},{' '}
+                <strong>{submittedInfo.service}</strong> ({submittedInfo.district},{' '}
                 {submittedInfo.city}) has been recorded.
               </p>
               <button type="button" className="enq-btn" onClick={handleClose}>
@@ -171,13 +185,29 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
                     onChange={handleChange}
                     required
                   >
-                    {SERVICE_OPTIONS.map((serviceName) => (
+                    {dropdownServices.map((serviceName) => (
                       <option key={serviceName} value={serviceName}>
                         {serviceName}
                       </option>
                     ))}
                   </select>
                 </div>
+
+                {isOtherSelected && (
+                  <div className="enq-field enq-field--full enq-field--reveal">
+                    <label htmlFor="enquiry-custom-service">Other Service*</label>
+                    <input
+                      id="enquiry-custom-service"
+                      name="customService"
+                      type="text"
+                      placeholder="Enter the service you need"
+                      value={form.customService}
+                      onChange={handleChange}
+                      autoFocus
+                      required
+                    />
+                  </div>
+                )}
 
                 <div className="enq-field" style={{ '--i': 4 }}>
                   <label htmlFor="enquiry-district">District*</label>
