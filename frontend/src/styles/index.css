@@ -1,0 +1,10 @@
+/* Global vendor styles, CSS variables, base styles, and responsive breakpoints.
+   Component-specific styles are co-located in their component/section folders. */
+@import '../assets/fonts/fontawesome/css/all.min.css';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import './vendor/slick.css';
+@import 'aos/dist/aos.css';
+
+@import './variables.css';
+@import './global.css';
+@import './responsive.css';

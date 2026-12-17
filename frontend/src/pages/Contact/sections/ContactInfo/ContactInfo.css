@@ -1,0 +1,50 @@
+.renvia-info-left-box {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border: 1px solid var(--border-color);
+  padding: 25px 30px;
+  border-radius: 30px;
+}
+
+@media (max-width: 575.98px) {
+  .renvia-info-left-box {
+    padding: 20px 17px;
+  }
+}
+
+.renvia-info-left-box .icon {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  width: 70px;
+  height: 70px;
+  border-radius: 15px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  font-size: 40px;
+  margin-right: 30px;
+}
+
+@media (max-width: 575.98px) {
+  .renvia-info-left-box .icon {
+    font-size: 30px;
+  }
+}
+
+.renvia-info-left-box .content h5 {
+  font-size: 20px;
+  margin-bottom: 7px;
+}

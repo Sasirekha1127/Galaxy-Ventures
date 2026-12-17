@@ -1,0 +1,174 @@
+.home-how-it-works {
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+  background-color: var(--heading-color);
+  background-position: center right;
+  background-size: cover;
+}
+
+.home-how-it-works::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(16, 36, 64, 0.92), rgba(20, 45, 78, 0.76));
+}
+
+.home-how-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font: 700 15px var(--body-font);
+  color: #26c9c3;
+}
+
+.home-how-title {
+  margin: 0 0 12px;
+  font-size: 42px;
+  line-height: 1.22;
+  color: var(--white-color);
+}
+
+.home-how-subtitle {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.home-how-col {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.home-how-step {
+  text-align: center;
+  padding: 0 8px;
+}
+
+.home-how-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(38, 201, 195, 0.45);
+  background-color: rgba(12, 27, 48, 0.92);
+  color: var(--white-color);
+  opacity: 0;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.home-how-circle svg {
+  width: 36px;
+  height: 36px;
+}
+
+.home-how-step:hover .home-how-circle {
+  background-color: var(--primary-color);
+  transform: translateY(-4px);
+}
+
+.home-how-num {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 13px var(--body-font);
+  color: #26c9c3;
+}
+
+.home-how-label {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--white-color);
+}
+
+.home-how-desc {
+  max-width: 230px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ---------- Animation: 1) icons  2) content ---------- */
+
+/* 1a. icons drop in one by one and bounce */
+.home-how-step.is-visible .home-how-circle {
+  opacity: 1;
+  animation: how-drop 0.9s var(--delay) backwards;
+}
+
+/* 1b. icon lines draw themselves */
+.home-how-circle svg * {
+  stroke-dasharray: 80 90;
+  stroke-dashoffset: 85;
+}
+
+.home-how-step.is-visible svg * {
+  animation: how-draw 1s ease forwards calc(var(--delay) + 0.6s);
+}
+
+/* 2. content appears only after icons finish */
+.home-how-content {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.home-how-step.is-visible .home-how-content {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--content-delay);
+}
+
+@keyframes how-drop {
+  0% { opacity: 0; transform: translateY(-140px); animation-timing-function: ease-in; }
+  55% { opacity: 1; transform: translateY(0); animation-timing-function: ease-out; }
+  72% { transform: translateY(-18px); animation-timing-function: ease-in; }
+  86% { transform: translateY(0); animation-timing-function: ease-out; }
+  93% { transform: translateY(-6px); animation-timing-function: ease-in; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes how-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Line joining the steps in each desktop row */
+@media (min-width: 992px) {
+  .home-how-col:not(:nth-child(4n))::after {
+    content: "";
+    position: absolute;
+    top: 43px;
+    left: calc(50% + 55px);
+    width: calc(100% - 110px);
+    border-top: 1px dashed rgba(255, 255, 255, 0.3);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home-how-title {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-how-circle,
+  .home-how-content {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .home-how-step.is-visible .home-how-circle,
+  .home-how-step.is-visible svg * {
+    animation: none;
+  }
+
+  .home-how-circle svg * {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}

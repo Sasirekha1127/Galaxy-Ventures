@@ -1,0 +1,30 @@
+.renvia-contact_two .contact-form-wrapper {
+  background-color: var(--white-color);
+  padding: 40px 40px 50px;
+  border-radius: 30px;
+  border: 1px solid var(--border-color);
+}
+
+@media (max-width: 767.98px) {
+  .renvia-contact_two .contact-form-wrapper {
+    padding: 30px 20px 40px;
+  }
+}
+
+.renvia-contact_two .contact-form-wrapper h4 {
+  margin-bottom: 25px;
+}
+
+.renvia-contact_two .contact-form-wrapper label {
+  font-size: 18px;
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+  margin-bottom: 10px;
+}
+
+.renvia-contact_two .contact-form-wrapper .form_control {
+  border-radius: 20px;
+  margin-bottom: 20px;
+  padding: 11px 20px;
+  border: 1px solid var(--border-color);
+}

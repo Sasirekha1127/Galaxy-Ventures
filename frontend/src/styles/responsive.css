@@ -1,0 +1,43 @@
+/* Global responsive breakpoints (container, shared typography and global controls) */
+
+@media (min-width: 1451px) {
+  .container {
+    max-width: 1314px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1450px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+@media (max-width: 1650px) {
+  .section-title h2 {
+    font-size: 48px;
+  }
+}
+
+@media screen and (max-width: 1199.98px) {
+  .section-title h2 {
+    font-size: 40px;
+    line-height: 55px;
+  }
+
+  .theme-btn.style-one {
+    padding: 15px 30px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sub-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section-title h2 {
+    font-size: 26px;
+    line-height: 1.4em;
+  }
+}

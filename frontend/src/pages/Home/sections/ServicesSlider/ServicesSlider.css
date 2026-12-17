@@ -1,0 +1,206 @@
+.renvia-service_one {
+  position: relative;
+  z-index: 6;
+  background-color: var(--gray-color, #F5F7FA);
+}
+
+.renvia-service_one .container-fluid {
+  padding-left: 95px;
+  padding-right: 95px;
+}
+
+@media (max-width: 1650px) {
+  .renvia-service_one .container-fluid {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+@media screen and (max-width: 1199.98px) {
+  .renvia-service_one .container-fluid {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+.service-slider {
+  margin-left: -15px;
+  margin-right: -15px;
+}
+
+.service-slider .slick-track {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+}
+
+.service-slider .slick-slide {
+  margin-left: 15px;
+  margin-right: 15px;
+  height: auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.service-slider .slick-slide > div {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.service-slider .slick-slide .door-card {
+  width: 100%;
+  height: 100%;
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 991.98px) {
+  .service-slider {
+    margin-left: -12px;
+    margin-right: -12px;
+  }
+
+  .service-slider .slick-slide {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+}
+
+.service-slider-controls {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.service-slider-controls .service-arrows {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.service-slider-controls .service-arrows .slick-arrow {
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  background-color: var(--white-color);
+  border: 1px solid var(--border-color);
+  color: var(--heading-color);
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.service-slider-controls .service-arrows .slick-arrow:hover {
+  background-color: var(--primary-color);
+  border-color: transparent;
+  color: var(--white-color);
+}
+
+@media (max-width: 575.98px) {
+  .service-slider-controls {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+  }
+}
+
+/* Word-by-word drop-and-settle heading animation */
+.srv-eyebrow {
+  opacity: 0;
+  -webkit-transform: translateY(-22px);
+          transform: translateY(-22px);
+}
+
+.renvia-service_one.is-in .srv-eyebrow {
+  animation: srv-word-drop 0.6s cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+}
+
+.srv-drop-title {
+  line-height: 1.24;
+}
+
+.srv-drop-word {
+  display: inline-block;
+  opacity: 0;
+  -webkit-transform: translateY(-54px) scale(0.92);
+          transform: translateY(-54px) scale(0.92);
+  -webkit-filter: blur(4px);
+          filter: blur(4px);
+}
+
+.srv-drop-word.is-accent {
+  color: var(--primary-color);
+}
+
+.renvia-service_one.is-in .srv-drop-word {
+  animation: srv-word-drop 0.72s cubic-bezier(0.22, 1.26, 0.36, 1) calc(0.14s + var(--w, 0) * 0.095s) forwards;
+}
+
+@keyframes srv-word-drop {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateY(-54px) scale(0.92);
+            transform: translateY(-54px) scale(0.92);
+    -webkit-filter: blur(4px);
+            filter: blur(4px);
+  }
+  72% {
+    opacity: 1;
+    -webkit-transform: translateY(5px) scale(1.01);
+            transform: translateY(5px) scale(1.01);
+    -webkit-filter: blur(0);
+            filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    -webkit-transform: translateY(0) scale(1);
+            transform: translateY(0) scale(1);
+    -webkit-filter: blur(0);
+            filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srv-eyebrow,
+  .srv-drop-word {
+    opacity: 1;
+    -webkit-transform: none;
+            transform: none;
+    -webkit-filter: none;
+            filter: none;
+  }
+
+  .renvia-service_one.is-in .srv-eyebrow,
+  .renvia-service_one.is-in .srv-drop-word {
+    animation: none;
+  }
+}

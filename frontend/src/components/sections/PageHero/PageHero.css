@@ -1,0 +1,59 @@
+.page-hero {
+  padding: 250px 0 135px;
+  position: relative;
+  z-index: 1;
+}
+
+@media screen and (max-width: 1199.98px) {
+  .page-hero {
+    padding: 230px 0 100px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .page-hero {
+    padding: 200px 0 100px;
+  }
+}
+
+.page-hero::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: rgba(20, 45, 78, 0.75);
+  z-index: -1;
+}
+
+.page-hero .page-content h1 {
+  color: var(--white-color);
+  font-size: 65px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 767.98px) {
+  .page-hero .page-content h1 {
+    font-size: 44px;
+  }
+}
+
+.page-hero .page-content ul li {
+  display: inline-block;
+  color: var(--white-color);
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.page-hero .page-content ul li:not(:last-child):after {
+  display: inline-block;
+  content: "\f101";
+  font-family: "Font Awesome 5 Pro";
+  margin-left: 8px;
+  margin-right: 5px;
+}
+
+.page-hero .page-content ul li a {
+  color: var(--primary-color);
+}

@@ -1,0 +1,13 @@
+@charset "UTF-8";
+
+:root {
+  --primary-color: #168C8C;
+  --heading-color: #142D4E;
+  --primary-black-color: #142D4E;
+  --gray-color: #F5F7FA;
+  --white-color: #ffffff;
+  --text-color: #5A6B7C;
+  --border-color: #D8DDE1;
+  --heading-font: "Cal Sans", sans-serif;
+  --body-font: "Plus Jakarta Sans", sans-serif;
+}

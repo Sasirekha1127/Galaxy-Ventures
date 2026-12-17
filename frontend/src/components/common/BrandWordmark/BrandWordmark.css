@@ -1,0 +1,25 @@
+.brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--heading-font);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  color: var(--heading-color);
+}
+
+.brand-wordmark span {
+  color: var(--primary-color);
+}
+
+.brand-wordmark--light {
+  color: var(--white-color);
+}
+
+@media (max-width: 767.98px) {
+  .brand-wordmark {
+    font-size: 18px;
+  }
+}

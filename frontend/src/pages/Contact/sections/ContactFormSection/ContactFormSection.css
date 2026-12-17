@@ -1,0 +1,50 @@
+.renvia-contact_three .contact-wrapper {
+  background-color: var(--gray-color, #F5F7FA);
+  padding: 50px 60px 60px;
+  border-radius: 30px;
+}
+
+@media (max-width: 767.98px) {
+  .renvia-contact_three .contact-wrapper {
+    padding: 20px 20px 30px;
+  }
+}
+
+.renvia-contact_three .contact-wrapper h3 {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.renvia-contact_three .contact-wrapper label {
+  position: absolute;
+  top: 15px;
+  right: 30px;
+}
+
+.renvia-contact_three .contact-wrapper .form_control {
+  border-radius: 20px;
+  margin-bottom: 20px;
+  padding: 14px 20px;
+  border: 1px solid var(--border-color);
+  color: var(--heading-color);
+}
+
+.renvia-contact_three .contact-wrapper .form_control::-webkit-input-placeholder {
+  color: var(--heading-color);
+}
+
+.renvia-contact_three .contact-wrapper .form_control::-moz-placeholder {
+  color: var(--heading-color);
+}
+
+.renvia-contact_three .contact-wrapper .form_control:-ms-input-placeholder {
+  color: var(--heading-color);
+}
+
+.renvia-contact_three .contact-wrapper .form_control::-ms-input-placeholder {
+  color: var(--heading-color);
+}
+
+.renvia-contact_three .contact-wrapper .form_control::placeholder {
+  color: var(--heading-color);
+}
