@@ -7,7 +7,7 @@ import background from '../../../../assets/images/home/bg/service-bg.jpg';
 import { services } from '../../../../data/services';
 import useInView from '../../../../hooks/useInView';
 import useSlick from '../../../../hooks/useSlick';
-import { PATHS } from '../../../../routes/paths';
+import { PATHS, getServiceDetailPath } from '../../../../routes/paths';
 import { bgImage } from '../../../../utils/bgImage';
 import './ServicesSlider.css';
 
@@ -67,8 +67,7 @@ export default function ServicesSlider() {
             </div>
           </div>
         </div>
-        <div className="service-slider-controls mb-35">
-          <div className="service-arrows" ref={arrowsRef} />
+        <div className="service-top-action">
           <div className="renvia-button">
             <ThemeButton to={PATHS.services}>See All Services</ThemeButton>
           </div>
@@ -80,10 +79,11 @@ export default function ServicesSlider() {
               title={service.title}
               image={service.image}
               description={service.description}
-              path={PATHS.services}
+              path={getServiceDetailPath(service.id)}
             />
           ))}
         </div>
+        <div className="service-arrows service-arrows--bottom" ref={arrowsRef} />
       </div>
     </section>
   );

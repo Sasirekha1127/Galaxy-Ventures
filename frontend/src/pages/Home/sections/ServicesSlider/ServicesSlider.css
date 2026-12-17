@@ -71,30 +71,35 @@
   }
 }
 
-.service-slider-controls {
+.service-top-action {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
-  gap: 20px;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  margin-top: -22px;
+  margin-bottom: 28px;
 }
 
-.service-slider-controls .service-arrows {
+.service-arrows {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
   gap: 14px;
 }
 
-.service-slider-controls .service-arrows .slick-arrow {
+.service-arrows--bottom {
+  margin-top: 34px;
+}
+
+.service-arrows .slick-arrow {
   cursor: pointer;
   width: 50px;
   height: 50px;
@@ -115,21 +120,23 @@
   transition: all 0.3s ease;
 }
 
-.service-slider-controls .service-arrows .slick-arrow:hover {
+.service-arrows .slick-arrow:hover {
   background-color: var(--primary-color);
   border-color: transparent;
   color: var(--white-color);
 }
 
-@media (max-width: 575.98px) {
-  .service-slider-controls {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: column;
-    flex-direction: column;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
+@media (max-width: 767.98px) {
+  .service-top-action {
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    margin-top: 6px;
+    margin-bottom: 24px;
+  }
+
+  .service-arrows--bottom {
+    margin-top: 26px;
   }
 }
 

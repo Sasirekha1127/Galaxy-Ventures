@@ -102,6 +102,7 @@ function HeroSlide({ slide }) {
 }
 
 function HeroReviewMarquee() {
+  if (!heroReviews || heroReviews.length === 0) return null;
   const loopReviews = [...heroReviews, ...heroReviews];
 
   return (
@@ -117,13 +118,6 @@ function HeroReviewMarquee() {
               <div className="hero-review-author">
                 <h5>{review.name}</h5>
                 <StarRow />
-              </div>
-              <div className="hero-review-meta">
-                <span className="hero-review-loc">
-                  <i className="fas fa-map-marker-alt" aria-hidden="true" />
-                  {review.location}
-                </span>
-                <span className="hero-review-date">Reviewed {review.date}</span>
               </div>
             </div>
 
@@ -146,9 +140,10 @@ export default function HeroSection() {
     appendDots: dotsRef.current,
     cssEase: 'cubic-bezier(0.7, 0, 0.3, 1)',
   }));
+  const hasReviews = heroReviews && heroReviews.length > 0;
 
   return (
-    <section className="renvia-hero_one">
+    <section className={`renvia-hero_one${hasReviews ? '' : ' renvia-hero_one--no-marquee'}`}>
       <div className="hero-stage">
         <div className="hero-dots" ref={dotsRef} />
         <div className="hero-slider" ref={sliderRef}>

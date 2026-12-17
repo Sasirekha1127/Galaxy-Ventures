@@ -3,84 +3,76 @@ import icon2 from '../assets/icons/about-team.png';
 import work1 from '../assets/images/about/work-img1.jpg';
 import work2 from '../assets/images/about/work-img2.jpg';
 import work3 from '../assets/images/about/work-img3.jpg';
-import client1 from '../assets/images/about/client-img1.png';
-import client2 from '../assets/images/about/client-img2.png';
-import client3 from '../assets/images/about/client-img3.png';
-import client4 from '../assets/images/about/client-img4.png';
-import client5 from '../assets/images/about/client-img5.png';
-import client6 from '../assets/images/about/client-img6.png';
 
 export const values = [
   {
-    title: 'Architectural Integrity',
+    title: 'Documented Protection',
     icon: icon1,
     duration: 1000,
     className: 'mb-25',
-    text: 'Every residence is crafted with enduring natural materials, precision engineering, and timeless spatial proportions.',
+    text: 'Every managed property starts with verified title checks, clear legal opinions, and organized ownership records.',
   },
   {
-    title: 'Client-First Advisory',
+    title: 'Accountable Stewardship',
     icon: icon2,
     duration: 1200,
     className: '',
-    text: 'Transparent market valuations, bespoke property curation, and dedicated guidance from discovery to closing.',
+    text: 'Scheduled site visits, visual photo reports, vetted tenants, and supervised maintenance under one accountable team.',
   },
 ];
 
 export const workSteps = [
   {
     step: '01',
-    eyebrow: 'Discovery & Curation',
-    title: 'Identify your ideal residence',
-    text: 'We begin by understanding your lifestyle priorities, architectural preferences, and investment objectives to curate premier on-market and private off-market properties.',
+    eyebrow: 'Onboarding & Audit',
+    title: 'Document review & site baseline',
+    text: 'We begin by reviewing your property paperwork, performing due diligence or legal opinion checks if needed, and recording an on-site visual baseline.',
     image: work1,
     duration: 1000,
   },
   {
     step: '02',
-    eyebrow: 'Valuation & Advisory',
-    title: 'Private tours & due diligence',
-    text: 'Our senior property advisors arrange private viewings, conduct thorough structural and title assessments, and negotiate optimal terms on your behalf.',
+    eyebrow: 'Protection & Readiness',
+    title: 'Legal clarity, upkeep & boundaries',
+    text: 'Whether recovering missing documents, securing an open plot with a compound wall, or completing repairs, we make sure your asset is fully protected.',
     image: work2,
     duration: 1200,
   },
   {
     step: '03',
-    eyebrow: 'Closing & Stewardship',
-    title: 'Seamless handover & management',
-    text: 'From escrow coordination and bespoke interior styling to ongoing rental and asset management, Galaxy Ventures protects your property long after closing.',
+    eyebrow: 'Ongoing Management',
+    title: 'Tenancy, photo visits & rent care',
+    text: 'From tenant screening and rental collection to periodic site visits with photo updates and legal representation, we care for your property year-round.',
     image: work3,
     duration: 1400,
   },
 ];
 
-export const clientLogos = [client1, client2, client3, client4, client5, client6, client4];
-
 export const missionPillars = [
   {
     id: 'vision',
     tag: 'Our Vision',
-    title: 'A New Standard in Property Stewardship',
-    text: 'To become the most trusted modern real estate and property management partner for homeowners and investors—where every title, tenant, and asset is protected with total clarity.',
+    title: 'A Clearer Standard in Property Management',
+    text: 'To become the most dependable Property Management partner for homeowners and plot owners—where every title, tenant, boundary, and maintenance need is cared for with total clarity.',
     featured: true,
     icon: 'fa-compass',
   },
   {
     id: 'mission',
     tag: 'Our Mission',
-    title: 'Transparent Ownership, Zero Stress',
-    text: 'To simplify real estate ownership by uniting verified legal opinions, thorough due diligence, scheduled site photo updates, and dependable maintenance under one accountable team.',
+    title: 'Stress-Free Property Ownership',
+    text: 'To protect and manage residential, commercial, and open land assets by uniting legal opinions, due diligence, periodic photo updates, tenant screening, rental collection, and document care under one accountable team.',
     featured: false,
     icon: 'fa-shield-check',
   },
   {
     id: 'promise',
     tag: 'Our Commitment',
-    title: 'Built Around Clarity & Accountability',
+    title: 'Built Around Accountability & Care',
     points: [
-      'Written legal & title checks on every asset',
-      'Time-stamped photo reports from site visits',
-      'Dedicated advisor support from start to finish',
+      'Written legal opinions & thorough due diligence checks',
+      'Scheduled site visits with clear photo updates',
+      'Consistent maintenance, tenancy & boundary protection',
     ],
     featured: false,
     icon: 'fa-award',

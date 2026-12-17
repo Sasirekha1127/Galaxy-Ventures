@@ -1,3 +1,4 @@
+import { siteContact } from '../../../../data/contact';
 import './ContactInfo.css';
 
 const InfoBox = ({ icon, title, duration, children }) => (
@@ -30,24 +31,19 @@ export default function ContactInfo() {
           </div>
         </div>
         <div className="row justify-content-center">
-          <InfoBox icon="fa-map-marker-alt" title="Our Address" duration="1000">
-            <p>450 Brickell Bay Drive, Suite 1800, Miami, FL 33131</p>
+          <InfoBox icon="fa-map-marker-alt" title="Our Location" duration="1000">
+            <p>{siteContact.location}</p>
           </InfoBox>
-          <InfoBox icon="fa-phone-alt" title="Contact Number" duration="1200">
+          <InfoBox icon="fa-envelope" title="Email Enquiry" duration="1200">
             <p>
               <span>
-                Phone: <a href="tel:+13058904420">+1 (305) 890-4420</a>
-              </span>
-            </p>
-            <p>
-              <span>
-                Email: <a href="mailto:concierge@galaxyventures.com">concierge@galaxyventures.com</a>
+                Email: <a href={`mailto:${siteContact.email}`}>{siteContact.email}</a>
               </span>
             </p>
           </InfoBox>
           <InfoBox icon="fa-clock" title="Opening Hours" duration="1400">
-            <p>Mon - Sat: 9:00 AM - 6:00 PM</p>
-            <p>Sunday: By Private Appointment</p>
+            <p>{siteContact.hoursPrimary}</p>
+            <p>{siteContact.hoursSecondary}</p>
           </InfoBox>
         </div>
       </div>

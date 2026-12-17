@@ -1,12 +1,16 @@
 .renvia-contact_three .contact-wrapper {
   background-color: var(--gray-color, #F5F7FA);
-  padding: 50px 60px 60px;
-  border-radius: 30px;
+  padding: 40px 42px 44px;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 @media (max-width: 767.98px) {
   .renvia-contact_three .contact-wrapper {
-    padding: 20px 20px 30px;
+    padding: 26px 20px 30px;
   }
 }
 

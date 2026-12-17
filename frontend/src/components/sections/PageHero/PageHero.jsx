@@ -5,7 +5,9 @@ import { PATHS } from '../../../routes/paths';
 import { bgImage } from '../../../utils/bgImage';
 import './PageHero.css';
 
-export default function PageHero({ title, crumb = title }) {
+export default function PageHero({ title, crumb = title, crumbs }) {
+  const breadcrumbItems = crumbs ?? [<Link to={PATHS.home}>Home</Link>, crumb];
+
   return (
     <section className="page-hero bg_cover p-r z-1" style={bgImage(pageBackground)}>
       <div className="container">
@@ -14,7 +16,7 @@ export default function PageHero({ title, crumb = title }) {
             <div className="page-content text-center">
               <h1>{title}</h1>
               <ul>
-                {[<Link to={PATHS.home}>Home</Link>, crumb].map((item, index) => (
+                {breadcrumbItems.map((item, index) => (
                   <Fragment key={index}>
                     <li>{item}</li>{' '}
                   </Fragment>

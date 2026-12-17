@@ -1,0 +1,9 @@
+.sd-related {
+  border-top: 1px solid var(--border-color);
+}
+
+.sd-related-grid > div {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}

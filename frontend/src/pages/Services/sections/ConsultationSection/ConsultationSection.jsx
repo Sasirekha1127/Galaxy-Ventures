@@ -2,6 +2,7 @@ import MapEmbed from '../../../../components/common/MapEmbed/MapEmbed';
 import SocialLinks from '../../../../components/common/SocialLinks/SocialLinks';
 import lineAfter from '../../../../assets/icons/line2.png';
 import mapImage from '../../../../assets/images/common/map.png';
+import { siteContact } from '../../../../data/contact';
 import { contactSocials } from '../../../../data/social';
 import ConsultationForm from '../ConsultationForm/ConsultationForm';
 import './ConsultationSection.css';
@@ -37,33 +38,27 @@ export default function ConsultationSection() {
               <div className="section-title">
                 <span className="sub-title" data-aos="fade-down" data-aos-duration="800">
                   <span className="line" />
-                  Private Advisory
+                  Property Management
                   <img src={lineAfter} alt="line" />
                 </span>
-                <h2 className="text-anm">Book A Private Property Consultation</h2>
+                <h2 className="text-anm">Request A Property Management Consultation</h2>
               </div>
               <p data-aos="fade-up" data-aos-duration="800">
-                Whether you are acquiring a signature residence, evaluating a commercial site, or
-                structuring a high-yield portfolio, our specialists are ready to assist.
+                Whether you own an independent residence, apartment, commercial unit, or open plot,
+                our Property Management team handles legal verification, periodic site visits,
+                tenant screening, rental collection, and maintenance on your behalf.
               </p>
               <div className="row">
                 <InfoItem icon="fa-map-marker-alt" title="Location" duration="1000">
-                  <p>450 Brickell Bay Drive, Suite 1800, Miami, FL 33131</p>
+                  <p>{siteContact.location}</p>
                 </InfoItem>
-                <InfoItem icon="fa-phone-alt" title="Phone" duration="1200">
-                  <p>
-                    <a href="tel:+13058904420">+1 (305) 890-4420</a>
-                  </p>
-                  <p>
-                    <a href="tel:+13058904421">+1 (305) 890-4421</a>
-                  </p>
+                <InfoItem icon="fa-clock" title="Office Hours" duration="1200">
+                  <p>{siteContact.hoursPrimary}</p>
+                  <p>{siteContact.hoursSecondary}</p>
                 </InfoItem>
                 <InfoItem icon="fa-envelope" title="Email" duration="1400">
                   <p>
-                    <a href="mailto:concierge@galaxyventures.com">concierge@galaxyventures.com</a>
-                  </p>
-                  <p>
-                    <a href="mailto:advisory@galaxyventures.com">advisory@galaxyventures.com</a>
+                    <a href={`mailto:${siteContact.email}`}>{siteContact.email}</a>
                   </p>
                 </InfoItem>
                 <InfoItem icon="fa-share-alt" title="Social" duration="1600">

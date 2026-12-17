@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import DoorServiceCard from '../../../../components/common/DoorServiceCard/DoorServiceCard';
 import SectionTitle from '../../../../components/common/SectionTitle/SectionTitle';
 import background from '../../../../assets/images/home/bg/service-bg.jpg';
@@ -7,7 +7,9 @@ import {
   serviceCategories,
   services,
 } from '../../../../data/services';
+import { getServiceDetailPath } from '../../../../routes/paths';
 import { bgImage } from '../../../../utils/bgImage';
+import { ScrollTrigger } from '../../../../utils/gsap';
 import './ServicesGrid.css';
 
 export default function ServicesGrid() {
@@ -18,15 +20,23 @@ export default function ServicesGrid() {
     return services.filter((service) => service.category === activeCategory);
   }, [activeCategory]);
 
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [activeCategory]);
+
   return (
-    <section className="renvia-service_one gray-bg pt-110 pb-100" style={bgImage(background)}>
+    <section className="services-grid-section gray-bg pt-110 pb-100" style={bgImage(background)}>
       <div className="container">
-        <div className="pm-umbrella-card mb-55" data-aos="fade-up" data-aos-duration="900">
+        <div className="pm-umbrella-card mb-55">
           <div className="row align-items-center gy-4">
             <div className="col-lg-7">
               <SectionTitle
                 label={propertyManagementOverview.eyebrow}
                 title={propertyManagementOverview.title}
+                animated={false}
                 className="mb-15"
               />
               <p className="pm-umbrella-desc">{propertyManagementOverview.description}</p>
@@ -76,7 +86,7 @@ export default function ServicesGrid() {
                 title={service.title}
                 image={service.image}
                 description={service.description}
-                path="#consultation-form"
+                path={getServiceDetailPath(service.id)}
               />
             </div>
           ))}

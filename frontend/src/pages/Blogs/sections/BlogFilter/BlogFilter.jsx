@@ -24,7 +24,7 @@ export default function BlogFilter({ activeCategory, searchQuery, onSelectCatego
         <input
           type="search"
           className="form_control"
-          placeholder="Search insights, markets, architecture..."
+          placeholder="Search legal, inspections, tenancy, upkeep..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           aria-label="Search blog articles"

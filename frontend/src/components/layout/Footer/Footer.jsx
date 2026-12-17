@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { siteContact } from '../../../data/contact';
 import { footerQuickLinks, footerServiceLinks } from '../../../data/navigation';
 import { companySocials } from '../../../data/social';
 import { scrollPageToTop } from '../../../hooks/useSmoothScroll';
@@ -58,9 +59,9 @@ export default function Footer() {
                     </Link>
                   </div>
                   <p>
-                    Galaxy Ventures is a premier real estate group specializing in luxury
-                    residential estates, architectural developments, and strategic property
-                    investments.
+                    Galaxy Ventures provides dedicated Property Management services—covering legal
+                    verification, periodic photo inspections, tenant care, rental administration,
+                    maintenance, and plot boundary security.
                   </p>
                   <SocialLinks links={companySocials} />
                 </div>
@@ -73,7 +74,7 @@ export default function Footer() {
               duration="1000"
             />
             <LinkColumn
-              title="Our Services"
+              title="Property Management"
               links={footerServiceLinks}
               colClass="col-lg-3 col-md-6"
               duration="1200"
@@ -90,19 +91,15 @@ export default function Footer() {
                   <ul className="footer-contact-list">
                     <li>
                       <i className="far fa-map-marker-alt" />
-                      <span>450 Brickell Bay Drive, Suite 1800, Miami, FL 33131</span>
-                    </li>
-                    <li>
-                      <i className="far fa-phone-alt" />
-                      <a href="tel:+13058904420">+1 (305) 890-4420</a>
+                      <span>{siteContact.location}</span>
                     </li>
                     <li>
                       <i className="far fa-envelope" />
-                      <a href="mailto:concierge@galaxyventures.com">concierge@galaxyventures.com</a>
+                      <a href={`mailto:${siteContact.email}`}>{siteContact.email}</a>
                     </li>
                     <li>
                       <i className="far fa-clock" />
-                      <span>Mon - Sat: 9:00 AM - 6:00 PM</span>
+                      <span>{siteContact.hoursPrimary}</span>
                     </li>
                   </ul>
                 </div>

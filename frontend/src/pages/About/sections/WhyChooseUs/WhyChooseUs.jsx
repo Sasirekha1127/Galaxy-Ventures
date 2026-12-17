@@ -2,12 +2,12 @@ import { useEffect, useRef } from 'react';
 import image from '../../../../assets/images/home/reveal/reveal-1.jpg';
 import './WhyChooseUs.css';
 
-const TITLE = 'World Of Smart Spaces & Luxury Development';
+const TITLE = 'Complete Property Management & Asset Protection';
 
 const POINTS = [
-  'Access to pre-launch & off-market estates',
-  'Full legal opinion, due diligence & upkeep',
-  '24/7 private concierge & asset care',
+  'One dedicated team across all 9 management services',
+  'Scheduled on-site visits with clear photo updates',
+  'Legal opinion, due diligence & document recovery care',
 ];
 
 export default function WhyChooseUs() {
@@ -36,7 +36,7 @@ export default function WhyChooseUs() {
         <div className="row align-items-center justify-content-center gy-5">
           <div className="col-xl-6 col-lg-8">
             <div className="wcu-visual" data-reveal>
-              <div className="wcu-build" role="img" aria-label="Galaxy Ventures luxury real estate architecture">
+              <div className="wcu-build" role="img" aria-label="Galaxy Ventures managed residential property">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <div className="wcu-tower" style={{ '--i': i }} key={i}>
                     <img src={image} alt="" />
@@ -48,7 +48,7 @@ export default function WhyChooseUs() {
 
           <div className="col-xl-6 col-lg-8">
             <div className="wcu-content" data-reveal>
-              <span className="wcu-label">Built for Permanence</span>
+              <span className="wcu-label">Dedicated Property Care</span>
 
               <h2 className="wcu-title">
                 {TITLE.split(' ').map((word, i) => (
@@ -59,9 +59,9 @@ export default function WhyChooseUs() {
               </h2>
 
               <p className="wcu-lead">
-                We are more than real estate advisors—we are long-term development, property
-                management, and investment partners committed to architectural excellence and
-                measurable wealth preservation.
+                Galaxy Ventures is dedicated exclusively to Property Management—protecting your
+                homes, apartments, open plots, and commercial units through verified legal checks,
+                regular site inspections, vetted tenants, and dependable upkeep.
               </p>
 
               <ul className="wcu-list">

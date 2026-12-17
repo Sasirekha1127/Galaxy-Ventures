@@ -1,3 +1,9 @@
+.services-grid-section {
+  position: relative;
+  z-index: 2;
+  background-color: var(--gray-color, #F5F7FA);
+}
+
 .pm-umbrella-card {
   background-color: var(--white-color);
   border-radius: 28px;
@@ -128,12 +134,71 @@
 
 @media (max-width: 767.98px) {
   .pm-umbrella-card {
-    padding: 26px 20px 24px;
+    padding: 24px 20px 22px;
     border-radius: 22px;
+    margin-bottom: 36px;
   }
 
   .pm-umbrella-card .section-title h2 {
     font-size: 26px;
+    line-height: 1.28;
+  }
+
+  .pm-umbrella-list {
+    padding: 18px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .pm-umbrella-list li {
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pm-umbrella-card {
+    padding: 22px 16px 20px;
+    border-radius: 20px;
+  }
+
+  .pm-umbrella-card .sub-title {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .pm-umbrella-card .sub-title img {
+    display: none;
+  }
+
+  .pm-umbrella-card .section-title h2 {
+    font-size: 24px;
+  }
+
+  .pm-filter-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+
+  .pm-tab-btn {
+    width: 100%;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    border-radius: 14px;
+    text-align: left;
+  }
+
+  .services-door-grid {
+    --bs-gutter-y: 1.75rem;
   }
 }
 

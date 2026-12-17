@@ -79,7 +79,7 @@ export default function WhyChooseUsSection() {
           <div className="col-lg-8">
             <SectionTitle
               label="Why Choose Us"
-              title="Why Discerning Clients Trust Galaxy Ventures"
+              title="Why Property Owners Choose Galaxy Ventures"
               className="text-center mb-60"
               before
             />

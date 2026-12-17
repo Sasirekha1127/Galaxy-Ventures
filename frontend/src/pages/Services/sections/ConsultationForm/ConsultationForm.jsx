@@ -4,7 +4,7 @@ import './ConsultationForm.css';
 const fields = [
   { label: 'Full Name*', type: 'text', name: 'name' },
   { label: 'Email Address*', type: 'email', name: 'email' },
-  { label: 'Property Interest*', type: 'text', name: 'cname' },
+  { label: 'Property Management Service Needed*', type: 'text', name: 'cname' },
 ];
 
 export default function ConsultationForm() {

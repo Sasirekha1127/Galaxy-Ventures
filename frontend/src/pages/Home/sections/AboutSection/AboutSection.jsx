@@ -1,86 +1,183 @@
-import SectionTitle from '../../../../components/common/SectionTitle/SectionTitle';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import ThemeButton from '../../../../components/common/ThemeButton/ThemeButton';
-import checkIcon from '../../../../assets/icons/check.png';
 import image1 from '../../../../assets/images/home/about/about-img1.jpg';
-import shape from '../../../../assets/images/home/about/shape.png';
-import { highlights } from '../../../../data/home';
 import useInView from '../../../../hooks/useInView';
 import { PATHS } from '../../../../routes/paths';
 import './AboutSection.css';
 
-const checklist = [
-  'Villas, apartments, plots & commercial spaces under one roof.',
-  'Verified titles, transparent pricing and complete legal support.',
+const PILLARS = [
+  {
+    no: '01',
+    title: 'Legal & Document Care',
+    text: 'Legal opinions, due diligence, document recovery, and legal representation.',
+  },
+  {
+    no: '02',
+    title: 'Site & Tenancy Oversight',
+    text: 'Periodic photo visits, tenant screening, rental collection, maintenance, and compound walls.',
+  },
 ];
 
-/* Titles shown on the highlight tiles (icons still come from data/home) */
-const highlightTitles = [
-  'Verified Properties',
-  'Dedicated Advisors',
-];
+const TITLE_WORDS = ['Complete', 'Care', 'For', 'Every', 'Property'];
+const TARGET_COUNT = 9;
 
 export default function AboutSection() {
-  const [ref, inView] = useInView();
+  const [ref, inView] = useInView(0.15);
+  const [count, setCount] = useState(0);
+  const tiltRef = useRef(null);
+
+  /* Count-up for the badge number */
+  useEffect(() => {
+    if (!inView) return undefined;
+
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      setCount(TARGET_COUNT);
+      return undefined;
+    }
+
+    const start = performance.now();
+    const duration = 1400;
+    const delay = 900;
+    let raf = 0;
+
+    const tick = (now) => {
+      const t = Math.min(Math.max((now - start - delay) / duration, 0), 1);
+      setCount(Math.round(t * TARGET_COUNT));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView]);
+
+  /* 3D tilt on photo */
+  const handleMove = (event) => {
+    const el = tiltRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty('--ry', `${x * 9}deg`);
+    el.style.setProperty('--rx', `${y * -9}deg`);
+  };
+
+  const handleLeave = () => {
+    const el = tiltRef.current;
+    if (!el) return;
+    el.style.setProperty('--ry', '0deg');
+    el.style.setProperty('--rx', '0deg');
+  };
 
   return (
-    <section ref={ref} className={`ab-section pt-100 pb-120 ${inView ? 'is-in' : ''}`}>
-      <img className="ab-shape" src={shape} alt="" aria-hidden="true" />
+    <section ref={ref} className={`hm-about pt-110 pb-115${inView ? ' is-in' : ''}`}>
+      {/* Animated background decor */}
+      <span className="hm-about__ring" aria-hidden="true" />
+      <span className="hm-about__dot hm-about__dot--1" aria-hidden="true" />
+      <span className="hm-about__dot hm-about__dot--2" aria-hidden="true" />
+      <span className="hm-about__dot hm-about__dot--3" aria-hidden="true" />
 
       <div className="container">
-        <div className="row align-items-center justify-content-center">
-          <div className="col-xl-6 col-lg-8 col-md-11">
-            <div className="ab-visual">
-              <div className="ab-photo ab-photo--main">
-                <img src={image1} alt="Modern residential property exterior" />
+        <div className="row align-items-center gy-5">
+          {/* Left: visual */}
+          <div className="col-lg-6">
+            <div
+              className="hm-about__visual"
+              ref={tiltRef}
+              onMouseMove={handleMove}
+              onMouseLeave={handleLeave}
+            >
+              <div className="hm-about__frame-accent" aria-hidden="true" />
+
+              <div className="hm-about__photo">
+                <div className="hm-about__photo-inner">
+                  <img
+                    src={image1}
+                    alt="Well-maintained modern residential home and landscaped courtyard"
+                  />
+                  <span className="hm-about__sweep" aria-hidden="true" />
+                </div>
+              </div>
+
+              <div className="hm-about__float">
+                <span className="hm-about__float-icon" aria-hidden="true">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 2.5l7 3v5.5c0 4.8-3 8.8-7 10.5-4-1.7-7-5.7-7-10.5V5.5l7-3z" />
+                    <path d="M9.5 12l1.8 1.8 3.5-3.8" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>{count} Core Services</strong>
+                  <span>Under One Roof</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="col-xl-6 col-lg-8 col-md-11">
-            <div className="ab-content mt-5 mt-xl-0">
-              <div className="ab-step" style={{ '--i': 0 }}>
-                <SectionTitle label="About Us" title="Find Your Dream Property With a Partner You Can Trust" />
+          {/* Right: content */}
+          <div className="col-lg-6">
+            <div className="hm-about__content">
+              <div className="hm-about__eyebrow hm-about__rise" style={{ '--i': 0 }}>
+                <span className="hm-about__eyebrow-line" aria-hidden="true" />
+                <span>About Galaxy Ventures</span>
               </div>
 
-              <p className="ab-step ab-lead" style={{ '--i': 1 }}>
-                Buying or managing a property is one of life&apos;s biggest decisions, so we make it
-                transparent, modern, and stress-free. Galaxy Ventures partners with families,
-                owners, and investors across homes, plots, and commercial spaces—combining verified
-                due diligence, honest advice, and dedicated end-to-end stewardship from site visit
-                to handover.
-              </p>
-
-              <div className="ab-highlights">
-                {highlights.map(({ title: dataTitle, icon }, idx) => {
-                  const title = highlightTitles[idx] || dataTitle;
+              <h2 className="hm-about__title" aria-label="Complete Care For Every Property">
+                {TITLE_WORDS.map((word, idx) => {
+                  const isLast = idx === TITLE_WORDS.length - 1;
                   return (
-                    <div className="ab-highlight ab-step" style={{ '--i': 2 + idx * 0.5 }} key={title}>
-                      <span className="ab-highlight__icon">
-                        <img src={icon} alt="" aria-hidden="true" />
+                    <span className="hm-about__word" aria-hidden="true" key={word}>
+                      <span
+                        className={`hm-about__word-in${isLast ? ' hm-about__word-in--accent' : ''}`}
+                        style={{ '--w': idx }}
+                      >
+                        {word}
                       </span>
-                      <h5>{title}</h5>
-                    </div>
+                    </span>
                   );
                 })}
+              </h2>
+
+              <p className="hm-about__lead hm-about__blur" style={{ '--i': 0 }}>
+                Managing a residential home, apartment, commercial unit, or open plot takes steady
+                on-ground attention. Galaxy Ventures handles legal verification, periodic site
+                visits, tenant care, maintenance, and boundary protection under one accountable
+                team.
+              </p>
+
+              <div className="hm-about__pillars">
+                {PILLARS.map(({ no, title, text }, idx) => (
+                  <article
+                    className="hm-about__pillar"
+                    style={{ '--p': idx }}
+                    key={no}
+                  >
+                    <div className="hm-about__pillar-head">
+                      <span className="hm-about__pillar-no">{no}</span>
+                      <h3>{title}</h3>
+                    </div>
+                    <p>{text}</p>
+                  </article>
+                ))}
               </div>
 
-              <ul className="ab-checklist">
-                {checklist.map((item, idx) => (
-                  <li className="ab-step" style={{ '--i': 4 + idx * 0.6 }} key={item}>
-                    <img src={checkIcon} alt="" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <h6 className="ab-step ab-tagline" style={{ '--i': 5.4 }}>
-                From site visit to key handover, we stay with you at every step.
-              </h6>
-
-              <div className="ab-step" style={{ '--i': 6 }}>
-                <ThemeButton to={PATHS.about} icon="fas fa-arrow-right">
+              <div className="hm-about__actions hm-about__pop">
+                <ThemeButton to={PATHS.about} icon="far fa-arrow-right">
                   Know More
                 </ThemeButton>
+                <Link to={PATHS.services} className="hm-about__link">
+                  <span>View 9 Services</span>
+                  <i className="far fa-arrow-right" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>

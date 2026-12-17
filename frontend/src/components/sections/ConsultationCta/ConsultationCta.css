@@ -1,25 +1,67 @@
-.renvia-cta_one {
+.renvia-cta_one,
+.renvia-cta_one.bg_cover {
   position: relative;
   z-index: 1;
+  display: block;
+  margin: 0;
+  padding: 96px 0;
+  background-position: center center;
+  background-size: cover;
+  overflow: hidden;
 }
 
-.renvia-cta_one:after {
+.renvia-cta_one::after {
   position: absolute;
   top: 0;
   left: 0;
   content: "";
   width: 100%;
   height: 100%;
-  background-color: rgba(20, 45, 78, 0.72);
+  background: linear-gradient(
+    90deg,
+    rgba(14, 30, 54, 0.58) 0%,
+    rgba(20, 45, 78, 0.44) 55%,
+    rgba(14, 30, 54, 0.36) 100%
+  );
   z-index: -1;
 }
 
 .renvia-cta_one .renvia-content-box h2 {
-  margin-bottom: 15px;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 14px rgba(10, 22, 40, 0.35);
+}
+
+.renvia-cta_one .renvia-content-box p {
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 660px;
+  text-shadow: 0 1px 10px rgba(10, 22, 40, 0.28);
 }
 
 @media screen and (max-width: 1199.98px) {
+  .renvia-cta_one,
+  .renvia-cta_one.bg_cover {
+    padding: 80px 0;
+  }
+
   .renvia-cta_one .renvia-content-box h2 {
     font-size: 30px;
+  }
+}
+
+@media screen and (max-width: 991.98px) {
+  .renvia-cta_one .renvia-content-box p {
+    margin-inline: auto;
+  }
+}
+
+@media screen and (max-width: 575.98px) {
+  .renvia-cta_one,
+  .renvia-cta_one.bg_cover {
+    padding: 64px 0;
+  }
+
+  .renvia-cta_one .renvia-content-box h2 {
+    font-size: 25px;
   }
 }

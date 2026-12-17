@@ -121,12 +121,11 @@ export default function TestimonialSection({ className = '' }) {
           Client Testimonials
         </p>
         <h2 className="tm__title tm__reveal" style={{ '--i': 1 }}>
-          Stories From Families Who Found Their Home With Us
+          What Property Owners Say About Our Care
         </h2>
         <p className="tm__summary tm__reveal" style={{ '--i': 2 }}>
-          <b>4.9</b>
           <Stars />
-          <span>rated by homeowners &amp; investors</span>
+          <span>trusted across Property Management &amp; legal care</span>
         </p>
       </div>
 
@@ -166,11 +165,7 @@ export default function TestimonialSection({ className = '' }) {
                 </div>
                 <blockquote className="tm__quote">“{t.quote}”</blockquote>
                 <figcaption className="tm__author">
-                  <div>
-                    <h5>{t.name}</h5>
-                    <span>{t.location}</span>
-                  </div>
-                  <span className="tm__date">Reviewed {t.date}</span>
+                  <h5>{t.name}</h5>
                 </figcaption>
               </figure>
             );

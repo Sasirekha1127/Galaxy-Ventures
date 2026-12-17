@@ -55,8 +55,7 @@
           transform: scale(1.04);
 }
 
-.renvia-blog-card .blog-thumbnail .blog-category,
-.blog-modal-cover .blog-category {
+.renvia-blog-card .blog-thumbnail .blog-category {
   position: absolute;
   top: 22px;
   left: 22px;
@@ -154,12 +153,10 @@
 }
 
 .renvia-blog-card .blog-content .title-btn {
-  background: transparent;
-  padding: 0;
+  display: inline;
   text-align: left;
   color: var(--heading-color);
   font: inherit;
-  cursor: pointer;
   -webkit-transition: color 0.3s ease;
   transition: color 0.3s ease;
 }
@@ -183,99 +180,8 @@
   color: var(--heading-color);
 }
 
-/* Article Reader Modal */
-.blog-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  background-color: rgba(20, 45, 78, 0.8);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  overflow-y: auto;
-}
-
-.blog-modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 780px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background-color: var(--white-color);
-  border-radius: 28px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
-}
-
-.blog-modal-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 4;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--white-color);
-  color: var(--heading-color);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.blog-modal-close:hover {
-  background-color: var(--primary-color);
-  color: var(--white-color);
-}
-
-.blog-modal-cover {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background-color: var(--gray-color, #F5F7FA);
-}
-
-.blog-modal-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.blog-modal-body {
-  padding: 32px 36px 38px;
-}
-
-.blog-modal-body h2 {
-  font-size: 32px;
-  line-height: 1.28;
-  margin-bottom: 20px;
-}
-
-.blog-modal-copy p {
-  margin-bottom: 16px;
-  line-height: 1.75;
-  color: var(--text-color);
-}
-
-.blog-modal-footer {
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-color);
-}
-
 @media (max-width: 767.98px) {
   .renvia-blog-card .blog-content .title {
     font-size: 22px;
-  }
-
-  .blog-modal-body {
-    padding: 24px 20px 28px;
-  }
-
-  .blog-modal-body h2 {
-    font-size: 24px;
   }
 }

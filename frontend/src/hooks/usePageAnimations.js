@@ -10,8 +10,7 @@ export default function usePageAnimations() {
     let cancelled = false;
     const context = gsap.context(() => {});
 
-    // Wait for web fonts so headings are split using their final letter widths.
-    document.fonts.ready.then(() => {
+    const initSplitText = () => {
       if (cancelled) return;
       context.add(() => {
         document.querySelectorAll('.text-anm').forEach((element) => {
@@ -28,12 +27,19 @@ export default function usePageAnimations() {
         });
       });
       ScrollTrigger.refresh();
-    });
+    };
+
+    // Wait for web fonts only if not already loaded, avoiding a 1-frame flash before SplitText runs.
+    if (document.fonts.status === 'loaded') {
+      initSplitText();
+    } else {
+      document.fonts.ready.then(initSplitText);
+    }
 
     if (aosStarted) {
       AOS.refreshHard();
     } else {
-      AOS.init({ offset: 0 });
+      AOS.init({ offset: 0, once: true });
       aosStarted = true;
     }
     ScrollTrigger.refresh();

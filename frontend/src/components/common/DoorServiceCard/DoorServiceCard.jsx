@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import { useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { scrollPageToTop } from '../../../hooks/useSmoothScroll';
 import './DoorServiceCard.css';
 
 function CardActionLink({ to, className, children }) {
@@ -21,15 +23,45 @@ function CardActionLink({ to, className, children }) {
   }
 
   return (
-    <Link to={to} className={className}>
+    <Link to={to} className={className} onClick={scrollPageToTop}>
       {children}
     </Link>
   );
 }
 
 export default function DoorServiceCard({ title, image, description, path }) {
+  const navigate = useNavigate();
+  const pointerDownPos = useRef({ x: 0, y: 0 });
+
+  const handlePointerDown = (e) => {
+    pointerDownPos.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleCardClick = (e) => {
+    if (!path || e.target.closest('a, button')) return;
+    const distance = Math.hypot(
+      e.clientX - pointerDownPos.current.x,
+      e.clientY - pointerDownPos.current.y
+    );
+    if (distance > 8) return;
+
+    if (path.startsWith('#')) {
+      const target = document.querySelector(path);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    scrollPageToTop();
+    navigate(path);
+  };
+
   return (
-    <article className="door-card" tabIndex={0}>
+    <article
+      className="door-card"
+      tabIndex={0}
+      onPointerDown={handlePointerDown}
+      onClick={handleCardClick}
+    >
       <div className="door-arch">
         <div className="door-reveal">
           <p className="door-reveal__desc">{description}</p>

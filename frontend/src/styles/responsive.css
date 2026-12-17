@@ -21,7 +21,7 @@
 @media screen and (max-width: 1199.98px) {
   .section-title h2 {
     font-size: 40px;
-    line-height: 55px;
+    line-height: 1.25;
   }
 
   .theme-btn.style-one {
@@ -29,15 +29,70 @@
   }
 }
 
+@media (max-width: 991.98px) {
+  .pt-100,
+  .pt-105,
+  .pt-110,
+  .pt-115,
+  .pt-120 {
+    padding-top: 72px;
+  }
+
+  .pb-100,
+  .pb-105,
+  .pb-115,
+  .pb-120 {
+    padding-bottom: 72px;
+  }
+}
+
 @media (max-width: 767.98px) {
   .sub-title {
-    font-size: 16px;
+    font-size: 13.5px;
+    gap: 8px;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+  }
+
+  .section-title h2 {
+    font-size: 32px;
+    line-height: 1.28;
   }
 }
 
 @media (max-width: 575.98px) {
+  .pt-70,
+  .pt-80,
+  .pt-100,
+  .pt-105,
+  .pt-110,
+  .pt-115,
+  .pt-120 {
+    padding-top: 56px;
+  }
+
+  .pb-80,
+  .pb-85,
+  .pb-100,
+  .pb-105,
+  .pb-115,
+  .pb-120 {
+    padding-bottom: 56px;
+  }
+
+  .mb-50,
+  .mb-55,
+  .mb-60 {
+    margin-bottom: 34px;
+  }
+
+  .sub-title {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
   .section-title h2 {
     font-size: 26px;
-    line-height: 1.4em;
+    line-height: 1.3;
   }
 }

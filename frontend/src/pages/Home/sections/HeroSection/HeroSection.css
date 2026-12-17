@@ -6,6 +6,14 @@
   overflow: hidden;
 }
 
+.renvia-hero_one--no-marquee {
+  padding-bottom: 0;
+}
+
+.renvia-hero_one--no-marquee .single-slider {
+  padding: 110px 0 90px;
+}
+
 .renvia-hero_one .hero-stage {
   position: relative;
   overflow: hidden;

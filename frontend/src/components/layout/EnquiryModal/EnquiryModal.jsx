@@ -1,37 +1,52 @@
 import { useEffect, useState } from 'react';
+import defaultEnquiryImage from '../../../assets/images/about/about-img1.jpg';
+import { enquiryCities } from '../../../data/contact';
+import { services } from '../../../data/services';
+import { ScrollSmoother } from '../../../utils/gsap';
 import BrandWordmark from '../../common/BrandWordmark/BrandWordmark';
 import './EnquiryModal.css';
 
-const PROPERTY_TYPES = [
-  'Luxury Villa',
-  'Penthouse / Apartment',
-  'Commercial Property',
-  'Real Estate Investment',
-  'Architectural Consultation',
+const SERVICE_OPTIONS = [
+  'Complete Property Management',
+  ...services.map((service) => service.title),
 ];
 
-const INITIAL_FORM = {
+const createInitialForm = (defaultService = '') => ({
   name: '',
-  email: '',
   phone: '',
-  interest: PROPERTY_TYPES[0],
+  email: '',
+  district: 'Coimbatore',
+  city: '',
+  service: SERVICE_OPTIONS.includes(defaultService) ? defaultService : SERVICE_OPTIONS[0],
   message: '',
-};
+});
 
-export default function EnquiryModal({ open, onClose }) {
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [submitted, setSubmitted] = useState(false);
+export default function EnquiryModal({ open, defaultService = '', onClose }) {
+  const [form, setForm] = useState(() => createInitialForm(defaultService));
+  const [submittedInfo, setSubmittedInfo] = useState(null);
 
   useEffect(() => {
     if (!open) return undefined;
+    setSubmittedInfo(null);
+    setForm(createInitialForm(defaultService));
+
+    const smoother = ScrollSmoother.get();
+    smoother?.paused(true);
+
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+    return () => {
+      smoother?.paused(false);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, defaultService, onClose]);
 
   if (!open) return null;
+
+  const activeService = services.find((item) => item.title === form.service);
+  const asideImage = activeService?.image || defaultEnquiryImage;
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -40,146 +55,184 @@ export default function EnquiryModal({ open, onClose }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    setSubmitted(true);
-    setForm(INITIAL_FORM);
+    setSubmittedInfo({ ...form });
+    setForm(createInitialForm(defaultService));
   };
 
   const handleClose = () => {
-    setSubmitted(false);
+    setSubmittedInfo(null);
     onClose();
   };
 
   return (
     <div
-      className="renvia-enquiry-backdrop"
+      className="enq-backdrop"
       role="dialog"
       aria-modal="true"
       aria-labelledby="enquiry-modal-title"
       onClick={handleClose}
     >
-      <div className="renvia-enquiry-modal" onClick={(event) => event.stopPropagation()}>
-        <div className="modal-header-bar">
-          <BrandWordmark />
-          <button
-            type="button"
-            className="modal-close-btn"
-            onClick={handleClose}
-            aria-label="Close enquiry form"
-          >
-            <i className="far fa-times" />
-          </button>
+      <div className="enq-modal" onClick={(event) => event.stopPropagation()}>
+        {/* Left image panel */}
+        <div className="enq-media" aria-hidden="true">
+          <img
+            key={asideImage}
+            src={asideImage}
+            alt=""
+            className="enq-media__img"
+          />
+          <span className="enq-media__sheen" />
         </div>
 
-        <div className="modal-heading">
-          <span className="sub-title">Private Consultation</span>
-          <h3 id="enquiry-modal-title">Get Started With Galaxy Ventures</h3>
-          <p>Share your property preferences and our senior advisor will get in touch.</p>
-        </div>
-
-        {submitted ? (
-          <div className="modal-success" role="status">
-            <div className="success-icon">
-              <i className="far fa-check" />
+        {/* Right form panel */}
+        <div className="enq-main">
+          <div className="enq-top">
+            <div>
+              <BrandWordmark />
+              <p id="enquiry-modal-title" className="enq-top__subtitle">
+                Property Management Enquiry
+              </p>
             </div>
-            <h4>Enquiry Received</h4>
-            <p>
-              Thank you for reaching out to Galaxy Ventures. Our private client advisor will
-              contact you shortly.
-            </p>
-            <button type="button" className="theme-btn style-one" onClick={handleClose}>
-              Done
-              <i className="far fa-arrow-right" />
+            <button
+              type="button"
+              className="enq-close"
+              onClick={handleClose}
+              aria-label="Close enquiry form"
+            >
+              <i className="far fa-times" />
             </button>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="modal-form">
-            <div className="row">
-              <div className="col-md-6">
-                <div className="form-group">
+
+          {submittedInfo ? (
+            <div className="enq-success" role="status">
+              <span className="enq-success__icon">
+                <i className="far fa-check" />
+              </span>
+              <h4>Enquiry Received</h4>
+              <p>
+                Thank you, {submittedInfo.name}. Your enquiry for{' '}
+                <strong>{submittedInfo.service}</strong> ({submittedInfo.location},{' '}
+                {submittedInfo.city}) has been recorded.
+              </p>
+              <button type="button" className="enq-btn" onClick={handleClose}>
+                Done
+                <i className="far fa-arrow-right" />
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="enq-form">
+              <div className="enq-grid">
+                <div className="enq-field" style={{ '--i': 0 }}>
                   <label htmlFor="enquiry-name">Full Name*</label>
                   <input
                     id="enquiry-name"
                     name="name"
                     type="text"
-                    className="form_control"
                     placeholder="Enter your name"
                     value={form.name}
                     onChange={handleChange}
                     required
                   />
                 </div>
-              </div>
-              <div className="col-md-6">
-                <div className="form-group">
-                  <label htmlFor="enquiry-email">Email Address*</label>
-                  <input
-                    id="enquiry-email"
-                    name="email"
-                    type="email"
-                    className="form_control"
-                    placeholder="Enter your email"
-                    value={form.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-              </div>
-              <div className="col-md-6">
-                <div className="form-group">
+
+                <div className="enq-field" style={{ '--i': 1 }}>
                   <label htmlFor="enquiry-phone">Phone Number*</label>
                   <input
                     id="enquiry-phone"
                     name="phone"
                     type="tel"
-                    className="form_control"
-                    placeholder="+1 (305) 000-0000"
+                    placeholder="Enter your phone number"
                     value={form.phone}
                     onChange={handleChange}
                     required
                   />
                 </div>
-              </div>
-              <div className="col-md-6">
-                <div className="form-group">
-                  <label htmlFor="enquiry-interest">Property Interest</label>
-                  <select
-                    id="enquiry-interest"
-                    name="interest"
-                    className="form_control"
-                    value={form.interest}
+
+                <div className="enq-field" style={{ '--i': 2 }}>
+                  <label htmlFor="enquiry-email">
+                    Email <span className="enq-opt">(Optional)</span>
+                  </label>
+                  <input
+                    id="enquiry-email"
+                    name="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    value={form.email}
                     onChange={handleChange}
+                  />
+                </div>
+
+                <div className="enq-field" style={{ '--i': 3 }}>
+                  <label htmlFor="enquiry-service">Service*</label>
+                  <select
+                    id="enquiry-service"
+                    name="service"
+                    value={form.service}
+                    onChange={handleChange}
+                    required
                   >
-                    {PROPERTY_TYPES.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
+                    {SERVICE_OPTIONS.map((serviceName) => (
+                      <option key={serviceName} value={serviceName}>
+                        {serviceName}
                       </option>
                     ))}
                   </select>
                 </div>
-              </div>
-              <div className="col-12">
-                <div className="form-group">
-                  <label htmlFor="enquiry-message">Message</label>
+
+                <div className="enq-field" style={{ '--i': 4 }}>
+                  <label htmlFor="enquiry-district">District*</label>
+                  <input
+                    id="enquiry-district"
+                    name="district"
+                    type="text"
+                    placeholder="Coimbatore"
+                    value={form.district}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="enq-field" style={{ '--i': 5 }}>
+                  <label htmlFor="enquiry-city">City*</label>
+                  <input
+                    id="enquiry-city"
+                    name="city"
+                    type="text"
+                    list="enquiry-cities-list"
+                    placeholder="Select or enter city"
+                    value={form.city}
+                    onChange={handleChange}
+                    required
+                  />
+                  <datalist id="enquiry-cities-list">
+                    {enquiryCities.map((city) => (
+                      <option key={city} value={city} />
+                    ))}
+                  </datalist>
+                </div>
+
+                <div className="enq-field enq-field--full" style={{ '--i': 6 }}>
+                  <label htmlFor="enquiry-message">
+                    Message <span className="enq-opt">(Optional)</span>
+                  </label>
                   <textarea
                     id="enquiry-message"
                     name="message"
-                    rows={3}
-                    className="form_control"
-                    placeholder="Preferred location, budget, or viewing details..."
+                    rows={2}
+                    placeholder="Share property details or questions..."
                     value={form.message}
                     onChange={handleChange}
                   />
                 </div>
               </div>
-              <div className="col-12">
-                <button type="submit" className="theme-btn style-one w-100">
-                  Submit Enquiry
-                  <i className="far fa-arrow-right" />
-                </button>
-              </div>
-            </div>
-          </form>
-        )}
+
+              <button type="submit" className="enq-btn enq-btn--block" style={{ '--i': 7 }}>
+                Submit Enquiry
+                <i className="far fa-arrow-right" />
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );

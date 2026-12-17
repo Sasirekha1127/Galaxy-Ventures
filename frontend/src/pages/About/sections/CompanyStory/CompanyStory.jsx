@@ -52,21 +52,23 @@ export default function CompanyStory() {
     <section className="cs pt-115 pb-115" ref={rootRef}>
       <div className="container">
         <header className="cs-head">
-          <span className="cs-label cs-rise">About Galaxy Ventures</span>
+          <span className="cs-label cs-rise">
+            Who is <span style={{ color: "#142D4E" }}>Galaxy Ventures</span>
+          </span>
           <h2 className="cs-rise" style={{ '--d': '0.1s' }}>Your property, cared for like it’s ours.</h2>
           <p className="cs-rise" style={{ '--d': '0.2s' }}>
-            We advise, verify and manage homes, open plots and commercial spaces, with a clear process from the first
-            conversation onwards.
+            We focus exclusively on Property Management—protecting, inspecting, maintaining, and administering homes,
+            open plots, and commercial properties with a clear, accountable process.
           </p>
         </header>
 
         <div className="cs-stage">
           <div className="cs-hero">
-            <img src={image1} alt="Galaxy Ventures architectural exterior" />
+            <img src={image1} alt="Well-maintained residential property exterior" />
           </div>
           <figure className="cs-float">
-            <img src={image2} alt="Modern luxury villa architecture" />
-            <figcaption>Villas, penthouses, plots and commercial assets</figcaption>
+            <img src={image2} alt="Managed residential home and courtyard" />
+            <figcaption>Homes, apartments, open plots, and commercial properties</figcaption>
           </figure>
         </div>
 

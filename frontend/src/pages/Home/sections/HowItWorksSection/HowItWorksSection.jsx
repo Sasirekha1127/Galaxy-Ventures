@@ -109,7 +109,7 @@ export default function HowItWorksSection() {
               <span className="home-how-eyebrow" data-aos="fade-down" data-aos-duration="900">
                 How it works
               </span>
-              <h2 className="home-how-title text-anm">Your property, handled step by step</h2>
+              <h2 className="home-how-title text-anm">How We Care for Your Properties</h2>
               <p className="home-how-subtitle">
                 From the first agreement to renewal, here&apos;s what we do for you.
               </p>

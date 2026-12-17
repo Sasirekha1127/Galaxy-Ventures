@@ -159,7 +159,7 @@ body {
 }
 
 main {
-  display: inline-block;
+  display: block;
   width: 100%;
 }
 
@@ -220,11 +220,16 @@ main {
   display: -webkit-inline-box;
   display: -ms-inline-flexbox;
   display: inline-flex;
-  -webkit-box-align: end;
-      -ms-flex-align: end;
-          align-items: flex-end;
-  line-height: 14px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  max-width: 100%;
+  line-height: 1.4;
   gap: 10px;
+}
+
+.sub-title img {
+  flex-shrink: 0;
 }
 
 .section-title .sub-title {

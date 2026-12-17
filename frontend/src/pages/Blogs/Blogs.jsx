@@ -3,12 +3,10 @@ import PageHero from '../../components/sections/PageHero/PageHero';
 import { blogPosts } from '../../data/blogs';
 import BlogFilter from './sections/BlogFilter/BlogFilter';
 import BlogGrid from './sections/BlogGrid/BlogGrid';
-import BlogPagination from './sections/BlogPagination/BlogPagination';
 
 export default function Blogs() {
   const [activeCategory, setActiveCategory] = useState('All Articles');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedPost, setSelectedPost] = useState(null);
 
   const filteredPosts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -27,7 +25,7 @@ export default function Blogs() {
 
   return (
     <>
-      <PageHero title="Real Estate Insights & Blogs" crumb="Blogs" />
+      <PageHero title="Property Management Insights" crumb="Blogs" />
       <section className="renvia-blogs-sec pt-120 pb-120">
         <div className="container">
           <BlogFilter
@@ -36,12 +34,7 @@ export default function Blogs() {
             onSelectCategory={setActiveCategory}
             onSearchChange={setSearchQuery}
           />
-          <BlogGrid
-            items={filteredPosts}
-            selectedPost={selectedPost}
-            onSelectPost={setSelectedPost}
-          />
-          {filteredPosts.length > 0 && <BlogPagination />}
+          <BlogGrid items={filteredPosts} />
         </div>
       </section>
     </>
