@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { PATHS } from '../../routes/paths';
 import EnquiryModal from './EnquiryModal/EnquiryModal';
+import FloatingContact from './FloatingContact/FloatingContact';
 import Footer from './Footer/Footer';
 import Header from './Header/Header';
 import OffcanvasPanel from './OffcanvasPanel/OffcanvasPanel';
@@ -61,6 +62,7 @@ export default function Layout() {
         blockAutoOpen={enquiryOpen}
         onEnquire={() => openEnquiry()}
       />
+      <FloatingContact onOpenEnquiry={() => openEnquiry()} />
       <div
         className={`offcanvas__overlay${overlayOpen ? ' overlay-open' : ''}`}
         onClick={closeAll}

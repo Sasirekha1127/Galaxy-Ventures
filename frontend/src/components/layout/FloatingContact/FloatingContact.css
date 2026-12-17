@@ -1,0 +1,136 @@
+.gv-float-actions {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.gv-float-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--white-color, #ffffff);
+  font-size: 22px;
+  pointer-events: auto;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    background-color 0.25s ease;
+}
+
+.gv-float-btn--whatsapp {
+  background-color: #25d366;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.36);
+}
+
+.gv-float-btn--whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.45);
+  animation: gvFloatPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.gv-float-btn--whatsapp:hover,
+.gv-float-btn--whatsapp:focus-visible {
+  background-color: #1ebe5d;
+  color: var(--white-color, #ffffff);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.44);
+}
+
+.gv-float-btn--phone {
+  background-color: var(--primary-color, #168c8c);
+  font-size: 19px;
+  box-shadow: 0 10px 26px rgba(22, 140, 140, 0.36);
+}
+
+.gv-float-btn--phone:hover,
+.gv-float-btn--phone:focus-visible {
+  background-color: var(--heading-color, #142d4e);
+  color: var(--white-color, #ffffff);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 14px 30px rgba(20, 45, 78, 0.4);
+}
+
+.gv-float-btn__tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: var(--heading-color, #142d4e);
+  color: var(--white-color, #ffffff);
+  font-family: var(--body-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(14, 30, 54, 0.22);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.gv-float-btn:hover .gv-float-btn__tooltip,
+.gv-float-btn:focus-visible .gv-float-btn__tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes gvFloatPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+
+  75%,
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+@media screen and (max-width: 575.98px) {
+  .gv-float-actions {
+    right: 16px;
+    bottom: 18px;
+    gap: 10px;
+  }
+
+  .gv-float-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .gv-float-btn--phone {
+    font-size: 17px;
+  }
+
+  .gv-float-btn__tooltip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-float-btn--whatsapp::before {
+    animation: none;
+  }
+
+  .gv-float-btn,
+  .gv-float-btn__tooltip {
+    transition: none;
+  }
+}
