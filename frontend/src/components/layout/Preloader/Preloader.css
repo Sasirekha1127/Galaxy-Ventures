@@ -32,8 +32,8 @@
 }
 
 .preloader .loading-wrapper .loading {
-  border: 1px solid transparent;
-  border-color: transparent var(--primary-black-color) transparent var(--primary-black-color);
+  border: 2px solid transparent;
+  border-color: var(--primary-color, #168C8C) transparent var(--heading-color, #142D4E) transparent;
   -webkit-animation: rotate-loading 1.5s linear 0s infinite normal;
           animation: rotate-loading 1.5s linear 0s infinite normal;
   -webkit-transform-origin: 50% 50%;
