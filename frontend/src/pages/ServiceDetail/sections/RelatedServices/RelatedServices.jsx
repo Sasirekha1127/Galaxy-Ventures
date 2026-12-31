@@ -1,14 +1,14 @@
 import DoorServiceCard from '../../../../components/common/DoorServiceCard/DoorServiceCard';
 import SectionTitle from '../../../../components/common/SectionTitle/SectionTitle';
 import ThemeButton from '../../../../components/common/ThemeButton/ThemeButton';
-import { services } from '../../../../data/services';
+import { useSite } from '../../../../context/SiteContext';
 import { PATHS, getServiceDetailPath } from '../../../../routes/paths';
+import { resolveMediaUrl } from '../../../../services/api';
 import './RelatedServices.css';
 
-export default function RelatedServices({ currentId, category }) {
-  const sameCategory = services.filter((s) => s.id !== currentId && s.category === category);
-  const others = services.filter((s) => s.id !== currentId && s.category !== category);
-  const related = [...sameCategory, ...others].slice(0, 3);
+export default function RelatedServices({ relatedServices = [] }) {
+  const { settings } = useSite();
+  if (!relatedServices || relatedServices.length === 0) return null;
 
   return (
     <section className="sd-related gray-bg pt-100 pb-100">
@@ -28,13 +28,14 @@ export default function RelatedServices({ currentId, category }) {
         </div>
 
         <div className="row gy-5 sd-related-grid">
-          {related.map((item) => (
+          {relatedServices.map((item) => (
             <div className="col-xl-4 col-md-6 col-sm-12" key={item.id}>
               <DoorServiceCard
                 title={item.title}
-                image={item.image}
+                image={resolveMediaUrl(item.image)}
                 description={item.description}
-                path={getServiceDetailPath(item.id)}
+                path={getServiceDetailPath(item.slug || item.id)}
+                buttonText={settings?.serviceCardBtnText || 'View service'}
               />
             </div>
           ))}

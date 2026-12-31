@@ -1,0 +1,245 @@
+.gv-phone-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.gv-phone-wrap.is-open {
+  z-index: 30;
+}
+
+.gv-phone-field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid var(--border-color, #dde3eb);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.gv-phone-field--modal {
+  border-radius: 10px;
+  border-color: var(--enq-line, #e2e8f0);
+  background: var(--enq-soft, #f7f9fc);
+}
+
+.gv-phone-field--modal:focus-within,
+.gv-phone-field--modal.is-open {
+  border-color: var(--enq-accent, #168c8c);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 140, 140, 0.14);
+}
+
+.gv-phone-field--contact {
+  border-radius: 16px;
+  border-color: var(--border-color, #e2e8f0);
+  background: var(--white-color, #ffffff);
+}
+
+.gv-phone-field--contact:focus-within,
+.gv-phone-field--contact.is-open {
+  border-color: var(--primary-color, #168c8c);
+  box-shadow: 0 0 0 3px rgba(22, 140, 140, 0.14);
+}
+
+.gv-phone-trigger {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px 0 12px;
+  border: 0;
+  border-right: 1px solid rgba(20, 45, 78, 0.11);
+  background: rgba(20, 45, 78, 0.035);
+  color: var(--heading-color, #142d4e);
+  font-family: var(--body-font, inherit);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.gv-phone-trigger:hover,
+.gv-phone-field.is-open .gv-phone-trigger {
+  background: rgba(22, 140, 140, 0.09);
+}
+
+.gv-phone-trigger__dial {
+  color: var(--heading-color, #142d4e);
+  letter-spacing: 0.01em;
+}
+
+.gv-phone-trigger__caret {
+  font-size: 10px;
+  color: #64748b;
+  transition: transform 0.2s ease;
+}
+
+.gv-phone-trigger__caret.is-rotated {
+  transform: rotate(180deg);
+  color: var(--primary-color, #168c8c);
+}
+
+.gv-phone-field .gv-phone-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--heading-color, #142d4e);
+}
+
+.gv-phone-field--modal .gv-phone-input {
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
+.gv-phone-field--contact .gv-phone-input {
+  padding: 13px 40px 13px 14px;
+  font-size: 14.5px;
+}
+
+.gv-phone-field .gv-phone-input::placeholder {
+  color: #8a97a6;
+}
+
+.gv-phone-icon {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  color: var(--text-color);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* Searchable Flag Popover */
+.gv-country-popover {
+  background: #ffffff;
+  border: 1px solid rgba(20, 45, 78, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(20, 45, 78, 0.18);
+  overflow: hidden;
+  animation: gvCountryFade 0.16s ease-out both;
+}
+
+.gv-country-popover--inline {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max(100%, 275px);
+  max-width: calc(100vw - 32px);
+  z-index: 35;
+}
+
+.gv-country-popover--portal {
+  position: fixed;
+  z-index: 1000010;
+}
+
+@keyframes gvCountryFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gv-country-popover__search-wrap {
+  position: relative;
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef2f6;
+  background: #f8fafc;
+}
+
+.gv-country-popover__search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12.5px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.gv-country-popover__search {
+  width: 100%;
+  padding: 7px 10px 7px 28px;
+  border: 1px solid #dbe3ec;
+  border-radius: 9px;
+  background: #ffffff;
+  font-size: 13px;
+  color: #142d4e;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gv-country-popover__search:focus {
+  border-color: #168c8c;
+  box-shadow: 0 0 0 2.5px rgba(22, 140, 140, 0.14);
+}
+
+.gv-country-popover__list {
+  max-height: 215px;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.gv-country-popover__empty {
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.gv-country-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #142d4e;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gv-country-option:hover {
+  background: #f1f5f9;
+}
+
+.gv-country-option.is-selected {
+  background: rgba(22, 140, 140, 0.1);
+  color: #168c8c;
+  font-weight: 700;
+}
+
+.gv-country-option__name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gv-country-option__dial {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.gv-country-option.is-selected .gv-country-option__dial {
+  color: #168c8c;
+}

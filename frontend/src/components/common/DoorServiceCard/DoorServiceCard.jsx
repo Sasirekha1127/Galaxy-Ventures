@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { scrollPageToTop } from '../../../hooks/useSmoothScroll';
+import { handleImageError } from '../../../utils/imageFallback';
 import './DoorServiceCard.css';
 
 function CardActionLink({ to, className, children }) {
@@ -29,7 +30,13 @@ function CardActionLink({ to, className, children }) {
   );
 }
 
-export default function DoorServiceCard({ title, image, description, path }) {
+export default function DoorServiceCard({
+  title,
+  image,
+  description,
+  path,
+  buttonText = 'View service',
+}) {
   const navigate = useNavigate();
   const pointerDownPos = useRef({ x: 0, y: 0 });
 
@@ -66,17 +73,27 @@ export default function DoorServiceCard({ title, image, description, path }) {
         <div className="door-reveal">
           <p className="door-reveal__desc">{description}</p>
           <CardActionLink to={path} className="door-reveal__btn">
-            View service <i className="far fa-arrow-right" aria-hidden="true" />
+            {buttonText} <i className="far fa-arrow-right" aria-hidden="true" />
           </CardActionLink>
         </div>
 
         <div className="door-stage" aria-hidden="true">
           <div className="door-half door-half--left">
-            <img src={image} alt="" className="door-img door-img--left" />
+            <img
+              src={image}
+              alt=""
+              className="door-img door-img--left"
+              onError={handleImageError}
+            />
             <span className="door-handle door-handle--left" />
           </div>
           <div className="door-half door-half--right">
-            <img src={image} alt="" className="door-img door-img--right" />
+            <img
+              src={image}
+              alt=""
+              className="door-img door-img--right"
+              onError={handleImageError}
+            />
             <span className="door-handle door-handle--right" />
           </div>
         </div>
@@ -84,7 +101,7 @@ export default function DoorServiceCard({ title, image, description, path }) {
         <div className="door-touch-overlay">
           <p className="door-touch-overlay__desc">{description}</p>
           <CardActionLink to={path} className="door-reveal__btn">
-            View service <i className="far fa-arrow-right" aria-hidden="true" />
+            {buttonText} <i className="far fa-arrow-right" aria-hidden="true" />
           </CardActionLink>
         </div>
       </div>

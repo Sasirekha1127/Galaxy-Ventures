@@ -10,9 +10,12 @@ import w3 from '../assets/images/about/work-img3.jpg';
 
 export const serviceCategories = [
   'All Services',
-  'Legal & Advisory',
-  'Inspection & Upkeep',
-  'Tenancy & Revenue',
+  'Legal Opinion',
+  'Due Diligence',
+  'Personal Property Management',
+  'Rental Property Management',
+  'Legal Representation',
+  'Documentation Works',
 ];
 
 export const propertyManagementOverview = {
@@ -31,7 +34,7 @@ export const services = [
   {
     id: 'legal-opinion',
     number: '01',
-    category: 'Legal & Advisory',
+    category: 'Legal Opinion',
     title: 'Legal Opinion',
     tagline: 'Independent written legal review of ownership records, title continuity, and encumbrances.',
     turnaround: 'Confirmed after document review',
@@ -73,7 +76,7 @@ export const services = [
   {
     id: 'due-diligence',
     number: '02',
-    category: 'Legal & Advisory',
+    category: 'Due Diligence',
     title: 'Due Diligence',
     tagline: 'Structured legal, municipal, zoning, tax, and boundary verification for property assets.',
     turnaround: 'Scope-based post document & site check',
@@ -115,7 +118,7 @@ export const services = [
   {
     id: 'property-maintenance',
     number: '03',
-    category: 'Inspection & Upkeep',
+    category: 'Personal Property Management',
     title: 'Property Maintenance',
     tagline: 'Preventive care, essential repairs, and supervised vendor work to keep your asset sound.',
     turnaround: 'Scheduled based on work scope',
@@ -157,7 +160,7 @@ export const services = [
   {
     id: 'periodic-visits',
     number: '04',
-    category: 'Inspection & Upkeep',
+    category: 'Personal Property Management',
     title: 'Periodic Visits & Photo Updates',
     tagline: 'Regular on-site inspections with visual photo updates—wherever you are located.',
     turnaround: 'Scheduled on owner-selected intervals',
@@ -199,7 +202,7 @@ export const services = [
   {
     id: 'legal-representation',
     number: '05',
-    category: 'Legal & Advisory',
+    category: 'Legal Representation',
     title: 'Legal Representation',
     tagline: 'Dedicated legal coordination for lease agreements, notices, boundary protection, and filings.',
     turnaround: 'Ongoing / Case-based support',
@@ -241,7 +244,7 @@ export const services = [
   {
     id: 'rental-collection',
     number: '06',
-    category: 'Tenancy & Revenue',
+    category: 'Rental Property Management',
     title: 'Rental Collection',
     tagline: 'Organized monthly rent tracking, tenant reminders, deposit logs, and owner statements.',
     turnaround: 'Monthly rental cycle',
@@ -283,7 +286,7 @@ export const services = [
   {
     id: 'tenant-screening',
     number: '07',
-    category: 'Tenancy & Revenue',
+    category: 'Rental Property Management',
     title: 'Tenant Screening',
     tagline: 'Careful identity, background, and reference verification before handing over keys.',
     turnaround: 'Completed prior to lease signing',
@@ -325,7 +328,7 @@ export const services = [
   {
     id: 'compound-walls',
     number: '08',
-    category: 'Inspection & Upkeep',
+    category: 'Personal Property Management',
     title: 'Compound Walls',
     tagline: 'Survey-aligned boundary walls, fencing, and secure gates for open land and plots.',
     turnaround: 'Confirmed per plot size & site survey',
@@ -367,7 +370,7 @@ export const services = [
   {
     id: 'document-recovery',
     number: '09',
-    category: 'Legal & Advisory',
+    category: 'Documentation Works',
     title: 'Document Recovery',
     tagline: 'End-to-end tracing and retrieval of lost deeds, ECs, and certified municipal records.',
     turnaround: 'Depends on registry & office archives',

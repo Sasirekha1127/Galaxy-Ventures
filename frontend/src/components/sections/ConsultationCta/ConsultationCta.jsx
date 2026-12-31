@@ -1,32 +1,36 @@
 import { useOutletContext } from 'react-router-dom';
-import ThemeButton from '../../common/ThemeButton/ThemeButton';
-import background from '../../../assets/images/services/cta-bg1.jpg';
+import { useSite } from '../../../context/SiteContext';
+import { resolveMediaUrl } from '../../../services/api';
 import { bgImage } from '../../../utils/bgImage';
+import ThemeButton from '../../common/ThemeButton/ThemeButton';
 import './ConsultationCta.css';
 
 export default function ConsultationCta() {
   const { openEnquiry } = useOutletContext() ?? {};
+  const { settings } = useSite();
+
+  if (!settings || settings.showConsultationCta === false) return null;
+
+  const bgUrl = resolveMediaUrl(settings.ctaBgImage);
 
   return (
-    <section className="renvia-cta_one bg_cover" style={bgImage(background)}>
+    <section
+      className="renvia-cta_one bg_cover"
+      style={bgUrl ? bgImage(bgUrl) : undefined}
+    >
       <div className="container">
         <div className="row align-items-center">
           <div className="col-lg-8">
             <div className="renvia-content-box mb-4 mb-lg-0 text-white text-center text-lg-start">
-              <h2 className="text-anm">Need Reliable Management for Your Property?</h2>
-              <p data-aos="fade-up" data-aos-duration="1000">
-                Connect with Galaxy Ventures for legal verification, periodic site photo updates,
-                tenant screening, maintenance, rental collection, and open plot protection.
-              </p>
+              <h2 className="text-anm">{settings.ctaHeading}</h2>
+              <p>{settings.ctaDescription}</p>
             </div>
           </div>
           <div className="col-lg-4">
-            <div
-              className="renvia-button text-center text-lg-end"
-              data-aos="fade-up"
-              data-aos-duration="1000"
-            >
-              <ThemeButton onClick={() => openEnquiry?.()}>Enquire Now</ThemeButton>
+            <div className="renvia-button text-center text-lg-end">
+              <ThemeButton onClick={() => openEnquiry?.()}>
+                {settings.ctaButtonText || 'Enquire Now'}
+              </ThemeButton>
             </div>
           </div>
         </div>

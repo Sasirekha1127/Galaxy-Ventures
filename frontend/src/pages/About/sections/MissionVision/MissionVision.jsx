@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import SectionTitle from '../../../../components/common/SectionTitle/SectionTitle';
-import { missionPillars } from '../../../../data/about';
 import useInView from '../../../../hooks/useInView';
 import './MissionVision.css';
 
-export default function MissionVision() {
+export default function MissionVision({ content, pillars = [] }) {
   const [sectionRef, inView] = useInView(0.12);
   const [active, setActive] = useState(0);
-  const current = missionPillars[active];
+
+  if (!pillars || pillars.length === 0) return null;
+
+  const safeActive = active < pillars.length ? active : 0;
+  const current = pillars[safeActive];
 
   return (
     <section
@@ -19,25 +22,25 @@ export default function MissionVision() {
           <div className="col-lg-8">
             <SectionTitle
               className="text-center mb-55"
-              label="Vision & Values"
+              label={content?.visionSectionLabel || 'Vision & Values'}
               before
               animated={false}
-              title="Built Today With Clear Principles That Last"
+              title={content?.visionSectionTitle || 'Built Today With Clear Principles That Last'}
             />
           </div>
         </div>
 
         <div className="mv-showcase">
           <div className="mv-tabs" role="tablist" aria-label="Vision and values">
-            {missionPillars.map(({ id, tag, title }, index) => (
+            {pillars.map(({ id, tag, title }, index) => (
               <button
                 key={id}
                 type="button"
                 role="tab"
                 id={`mv-tab-${id}`}
-                aria-selected={active === index}
+                aria-selected={safeActive === index}
                 aria-controls="mv-panel"
-                className={`mv-tab${active === index ? ' is-active' : ''}`}
+                className={`mv-tab${safeActive === index ? ' is-active' : ''}`}
                 onClick={() => setActive(index)}
               >
                 <span className="mv-tab__num">{String(index + 1).padStart(2, '0')}</span>
@@ -58,12 +61,12 @@ export default function MissionVision() {
             key={current.id}
           >
             <span className="mv-panel__ghost" aria-hidden="true">
-              {String(active + 1).padStart(2, '0')}
+              {String(safeActive + 1).padStart(2, '0')}
             </span>
 
             <div className="mv-panel__head">
               <span className="mv-panel__icon" aria-hidden="true">
-                <i className={`far ${current.icon}`} />
+                <i className={`far ${current.icon || 'fa-compass'}`} />
               </span>
               <span className="mv-panel__tag">{current.tag}</span>
             </div>
@@ -72,7 +75,7 @@ export default function MissionVision() {
 
             {current.text && <p className="mv-panel__text">{current.text}</p>}
 
-            {current.points && (
+            {current.points && current.points.length > 0 && (
               <ul className="mv-panel__list">
                 {current.points.map((point) => (
                   <li key={point}>

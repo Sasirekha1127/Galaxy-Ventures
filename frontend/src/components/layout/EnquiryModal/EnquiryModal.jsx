@@ -1,36 +1,51 @@
-import { useEffect, useState } from 'react';
-import defaultEnquiryImage from '../../../assets/images/about/about-img1.jpg';
-import { enquiryCities } from '../../../data/contact';
-import { services } from '../../../data/services';
+import { useEffect, useMemo, useState } from 'react';
+import { useSite } from '../../../context/SiteContext';
+import { publicApi, resolveMediaUrl } from '../../../services/api';
 import { ScrollSmoother } from '../../../utils/gsap';
+import { handleImageError } from '../../../utils/imageFallback';
 import BrandWordmark from '../../common/BrandWordmark/BrandWordmark';
+import PhoneInputField, {
+  PHONE_COUNTRIES,
+  formatPhoneWithCountry,
+  isValidEmail,
+  isValidPhoneDigits,
+} from '../../common/PhoneInputField/PhoneInputField';
 import './EnquiryModal.css';
 
 const OTHER_SERVICE_OPTION = 'Others';
 
-const SERVICE_OPTIONS = [
-  'Complete Property Management',
-  ...services.map((service) => service.title),
-];
-
-const createInitialForm = (defaultService = '') => ({
-  name: '',
-  phone: '',
-  email: '',
-  district: 'Coimbatore',
-  city: '',
-  service: SERVICE_OPTIONS.includes(defaultService) ? defaultService : SERVICE_OPTIONS[0],
-  customService: '',
-  message: '',
-});
-
 export default function EnquiryModal({ open, defaultService = '', onClose }) {
+  const { settings, popupServices } = useSite();
+
+  const serviceOptions = useMemo(
+    () => ['Complete Property Management', ...(popupServices || []).map((s) => s.title)],
+    [popupServices],
+  );
+
+  const defaultDistrict = settings?.defaultDistrict || 'sulur';
+  const enquiryCities = settings?.enquiryCities || [];
+
+  const createInitialForm = (svcDefault = '') => ({
+    name: '',
+    countryCode: 'IN',
+    phone: '',
+    email: '',
+    district: defaultDistrict,
+    city: '',
+    service: serviceOptions.includes(svcDefault) ? svcDefault : serviceOptions[0],
+    customService: '',
+    message: '',
+  });
+
   const [form, setForm] = useState(() => createInitialForm(defaultService));
   const [submittedInfo, setSubmittedInfo] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (!open) return undefined;
     setSubmittedInfo(null);
+    setSubmitError('');
     setForm(createInitialForm(defaultService));
 
     const smoother = ScrollSmoother.get();
@@ -44,16 +59,17 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
       smoother?.paused(false);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, defaultService, onClose]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, defaultService, defaultDistrict, serviceOptions.length, onClose]);
 
   if (!open) return null;
 
-  const dropdownServices = [...SERVICE_OPTIONS, OTHER_SERVICE_OPTION];
+  const dropdownServices = [...serviceOptions, OTHER_SERVICE_OPTION];
   const isOtherSelected = form.service === OTHER_SERVICE_OPTION;
 
   const activeServiceTitle = isOtherSelected ? defaultService : form.service;
-  const activeService = services.find((item) => item.title === activeServiceTitle);
-  const asideImage = activeService?.image || defaultEnquiryImage;
+  const activeService = (popupServices || []).find((item) => item.title === activeServiceTitle);
+  const asideImage = resolveMediaUrl(activeService?.image || settings?.enquiryDefaultImage);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -64,17 +80,73 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setSubmitError('');
+
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedDistrict = form.district.trim();
+    const trimmedCity = form.city.trim();
+    const trimmedCustomService = form.customService.trim();
+    const selectedCountry = PHONE_COUNTRIES.find((c) => c.code === form.countryCode);
+
+    if (trimmedName.length < 2) {
+      setSubmitError('Please enter your full name (minimum 2 characters).');
+      return;
+    }
+    if (!selectedCountry || !isValidPhoneDigits(form.phone)) {
+      setSubmitError('Please select a country code and enter a valid 6–15 digit phone number.');
+      return;
+    }
+    if (trimmedEmail && !isValidEmail(trimmedEmail)) {
+      setSubmitError('Please enter a valid email address.');
+      return;
+    }
+    if (isOtherSelected && trimmedCustomService.length < 2) {
+      setSubmitError('Please specify the custom service you require.');
+      return;
+    }
+    if (trimmedDistrict.length < 2) {
+      setSubmitError('Please enter your district.');
+      return;
+    }
+    if (trimmedCity.length < 2) {
+      setSubmitError('Please enter your city.');
+      return;
+    }
+
+    setSubmitting(true);
+
     const resolvedService = isOtherSelected
-      ? form.customService.trim() || OTHER_SERVICE_OPTION
+      ? trimmedCustomService || OTHER_SERVICE_OPTION
       : form.service;
-    setSubmittedInfo({ ...form, service: resolvedService });
-    setForm(createInitialForm(defaultService));
+
+    const fullPhone = formatPhoneWithCountry(form.countryCode, form.phone);
+
+    try {
+      await publicApi.submitQuoteEnquiry({
+        name: trimmedName,
+        phone: fullPhone,
+        email: trimmedEmail,
+        service: form.service,
+        customService: isOtherSelected ? trimmedCustomService : '',
+        district: trimmedDistrict,
+        city: trimmedCity,
+        message: form.message.trim(),
+      });
+      setSubmittedInfo({ ...form, phone: fullPhone, service: resolvedService });
+      setForm(createInitialForm(defaultService));
+    } catch (err) {
+      setSubmitError(err.message || 'Could not submit your enquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleClose = () => {
     setSubmittedInfo(null);
+    setSubmitError('');
     onClose();
   };
 
@@ -89,12 +161,15 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
       <div className="enq-modal" onClick={(event) => event.stopPropagation()}>
         {/* Left image panel */}
         <div className="enq-media" aria-hidden="true">
-          <img
-            key={asideImage}
-            src={asideImage}
-            alt=""
-            className="enq-media__img"
-          />
+          {asideImage && (
+            <img
+              key={asideImage}
+              src={asideImage}
+              alt=""
+              className="enq-media__img"
+              onError={handleImageError}
+            />
+          )}
           <span className="enq-media__sheen" />
         </div>
 
@@ -134,7 +209,7 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="enq-form">
+            <form onSubmit={handleSubmit} className="enq-form" noValidate>
               <div className="enq-grid">
                 <div className="enq-field" style={{ '--i': 0 }}>
                   <label htmlFor="enquiry-name">Full Name*</label>
@@ -151,13 +226,17 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
 
                 <div className="enq-field" style={{ '--i': 1 }}>
                   <label htmlFor="enquiry-phone">Phone Number*</label>
-                  <input
+                  <PhoneInputField
                     id="enquiry-phone"
                     name="phone"
-                    type="tel"
-                    placeholder="Enter your phone number"
+                    variant="modal"
+                    countryCode={form.countryCode}
+                    onCountryChange={(countryCode) =>
+                      setForm((prev) => ({ ...prev, countryCode }))
+                    }
                     value={form.phone}
-                    onChange={handleChange}
+                    onChange={(phone) => setForm((prev) => ({ ...prev, phone }))}
+                    placeholder="Enter phone number"
                     required
                   />
                 </div>
@@ -215,7 +294,7 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
                     id="enquiry-district"
                     name="district"
                     type="text"
-                    placeholder="Coimbatore"
+                    placeholder={defaultDistrict}
                     value={form.district}
                     onChange={handleChange}
                     required
@@ -256,8 +335,19 @@ export default function EnquiryModal({ open, defaultService = '', onClose }) {
                 </div>
               </div>
 
-              <button type="submit" className="enq-btn enq-btn--block" style={{ '--i': 7 }}>
-                Submit Enquiry
+              {submitError && (
+                <p role="alert" style={{ color: '#DC2626', fontSize: '0.85rem', margin: '8px 0' }}>
+                  {submitError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="enq-btn enq-btn--block"
+                style={{ '--i': 7 }}
+                disabled={submitting}
+              >
+                {submitting ? 'Submitting...' : 'Submit Enquiry'}
                 <i className="far fa-arrow-right" />
               </button>
             </form>

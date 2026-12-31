@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { testimonials } from '../../../../data/home';
 import useInView from '../../../../hooks/useInView';
 import './TestimonialSection.css';
 
@@ -11,9 +10,9 @@ const Star = () => (
   </svg>
 );
 
-const Stars = () => (
-  <span className="tm__stars" aria-label="Rated 5 out of 5">
-    {[0, 1, 2, 3, 4].map((s) => (
+const Stars = ({ count = 5 }) => (
+  <span className="tm__stars" aria-label={`Rated ${count} out of 5`}>
+    {Array.from({ length: count }).map((_, s) => (
       <Star key={s} />
     ))}
   </span>
@@ -25,10 +24,16 @@ const Arrow = ({ dir }) => (
   </svg>
 );
 
-export default function TestimonialSection({ className = '' }) {
+export default function TestimonialSection({
+  className = '',
+  label = 'Client Testimonials',
+  title = 'What Property Owners Say About Our Care',
+  summary = 'trusted across Property Management & legal care',
+  items = [],
+}) {
   const [ref, inView] = useInView(0.2);
-  const total = testimonials ? testimonials.length : 0;
-  const ringSlides = total > 0 ? [...testimonials, ...testimonials, ...testimonials] : [];
+  const total = items ? items.length : 0;
+  const ringSlides = total > 0 ? [...items, ...items, ...items] : [];
   const [pos, setPos] = useState(total);
   const [snap, setSnap] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -38,6 +43,10 @@ export default function TestimonialSection({ className = '' }) {
   const startX = useRef(0);
   const moved = useRef(false);
 
+  useEffect(() => {
+    setPos(total);
+  }, [total]);
+
   const active = total > 0 ? ((pos % total) + total) % total : 0;
 
   const stepBy = useCallback(
@@ -46,7 +55,7 @@ export default function TestimonialSection({ className = '' }) {
       setSnap(false);
       setPos((curr) => curr + delta);
     },
-    [total]
+    [total],
   );
 
   const goTo = useCallback(
@@ -55,7 +64,7 @@ export default function TestimonialSection({ className = '' }) {
       setSnap(false);
       setPos(total + (((targetIdx % total) + total) % total));
     },
-    [total]
+    [total],
   );
 
   const handleTransitionEnd = (e) => {
@@ -118,14 +127,14 @@ export default function TestimonialSection({ className = '' }) {
     >
       <div className="tm__head">
         <p className="tm__label tm__reveal" style={{ '--i': 0 }}>
-          Client Testimonials
+          {label}
         </p>
         <h2 className="tm__title tm__reveal" style={{ '--i': 1 }}>
-          What Property Owners Say About Our Care
+          {title}
         </h2>
         <p className="tm__summary tm__reveal" style={{ '--i': 2 }}>
           <Stars />
-          <span>trusted across Property Management &amp; legal care</span>
+          <span>{summary}</span>
         </p>
       </div>
 
@@ -158,7 +167,7 @@ export default function TestimonialSection({ className = '' }) {
                 onClick={() => !moved.current && !isCenter && stepBy(i - pos)}
               >
                 <div className="tm__card-top">
-                  <Stars />
+                  <Stars count={t.rating || 5} />
                   <svg className="tm__mark" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                     <path d="M26 12C14 16 6 26 6 40v12h22V32H17c0-7 3-12 11-16l-2-4zm32 0C46 16 38 26 38 40v12h22V32H49c0-7 3-12 11-16l-2-4z" />
                   </svg>
@@ -179,7 +188,7 @@ export default function TestimonialSection({ className = '' }) {
             <Arrow dir="prev" />
           </button>
           <div className="tm__dots">
-            {testimonials.map((t, i) => (
+            {items.map((t, i) => (
               <button
                 type="button"
                 key={`${t.id ?? 't'}-${i}`}

@@ -1,4 +1,4 @@
-import { siteContact } from '../../../../data/contact';
+import { useSite } from '../../../../context/SiteContext';
 import './ContactInfo.css';
 
 const InfoBox = ({ icon, title, duration, children }) => (
@@ -16,6 +16,9 @@ const InfoBox = ({ icon, title, duration, children }) => (
 );
 
 export default function ContactInfo() {
+  const { settings } = useSite();
+  if (!settings) return null;
+
   return (
     <section className="renvia-contact-info-sec pt-105">
       <div className="container">
@@ -32,18 +35,22 @@ export default function ContactInfo() {
         </div>
         <div className="row justify-content-center">
           <InfoBox icon="fa-map-marker-alt" title="Our Location" duration="1000">
-            <p>{siteContact.location}</p>
+            <p>{settings.location || '—'}</p>
           </InfoBox>
           <InfoBox icon="fa-envelope" title="Email Enquiry" duration="1200">
             <p>
-              <span>
-                Email: <a href={`mailto:${siteContact.email}`}>{siteContact.email}</a>
-              </span>
+              {settings.email ? (
+                <span>
+                  Email: <a href={`mailto:${settings.email}`}>{settings.email}</a>
+                </span>
+              ) : (
+                '—'
+              )}
             </p>
           </InfoBox>
           <InfoBox icon="fa-clock" title="Opening Hours" duration="1400">
-            <p>{siteContact.hoursPrimary}</p>
-            <p>{siteContact.hoursSecondary}</p>
+            {settings.hoursPrimary && <p>{settings.hoursPrimary}</p>}
+            {settings.hoursSecondary && <p>{settings.hoursSecondary}</p>}
           </InfoBox>
         </div>
       </div>

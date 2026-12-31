@@ -1,21 +1,35 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import PhoneInputField, {
+  PHONE_COUNTRIES,
+  formatPhoneWithCountry,
+  isValidEmail,
+  isValidPhoneDigits,
+} from '../../../../components/common/PhoneInputField/PhoneInputField';
 import { PropertyManagementCard } from '../../../../components/layout/PropertyManagementPopup/PropertyManagementPopup';
-import { services } from '../../../../data/services';
-import useUnconnectedForm from '../../../../hooks/useUnconnectedForm';
+import { useSite } from '../../../../context/SiteContext';
+import { publicApi } from '../../../../services/api';
 import './ContactFormSection.css';
 
 const OTHER_SERVICE_OPTION = 'Others';
 
-const SERVICE_OPTIONS = [
-  'Complete Property Management',
-  ...services.map((service) => service.title),
-  OTHER_SERVICE_OPTION,
-];
-
 export default function ContactFormSection() {
-  const { handleSubmit, notice } = useUnconnectedForm();
-  const [selectedService, setSelectedService] = useState(SERVICE_OPTIONS[0]);
+  const { popupServices } = useSite();
+  const serviceOptions = useMemo(
+    () => [
+      'Complete Property Management',
+      ...(popupServices || []).map((service) => service.title),
+      OTHER_SERVICE_OPTION,
+    ],
+    [popupServices],
+  );
+
+  const [selectedService, setSelectedService] = useState('Complete Property Management');
   const [customService, setCustomService] = useState('');
+  const [phoneCountry, setPhoneCountry] = useState('IN');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const isOtherSelected = selectedService === OTHER_SERVICE_OPTION;
 
@@ -27,10 +41,58 @@ export default function ContactFormSection() {
     }
   };
 
-  const onFormSubmit = (event) => {
-    handleSubmit(event);
-    setSelectedService(SERVICE_OPTIONS[0]);
-    setCustomService('');
+  const onFormSubmit = async (event) => {
+    event.preventDefault();
+    const formEl = event.currentTarget;
+    const data = new FormData(formEl);
+
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const selectedCountry = PHONE_COUNTRIES.find((c) => c.code === phoneCountry);
+
+    setNotice('');
+    setErrorMsg('');
+
+    if (name.length < 2) {
+      setErrorMsg('Please enter your full name (minimum 2 characters).');
+      return;
+    }
+    if (!selectedCountry || !isValidPhoneDigits(phoneNumber)) {
+      setErrorMsg('Please select a country code and enter a valid 6–15 digit phone number.');
+      return;
+    }
+    if (email && !isValidEmail(email)) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+    if (isOtherSelected && customService.trim().length < 2) {
+      setErrorMsg('Please specify the service you require.');
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      await publicApi.submitContactEnquiry({
+        name,
+        phone: formatPhoneWithCountry(phoneCountry, phoneNumber),
+        email,
+        service: selectedService,
+        customService: isOtherSelected ? customService.trim() : '',
+        message,
+      });
+      setNotice('Thank you. Your enquiry has been submitted and our team will contact you shortly.');
+      formEl.reset();
+      setPhoneCountry('IN');
+      setPhoneNumber('');
+      setSelectedService(serviceOptions[0]);
+      setCustomService('');
+    } catch (err) {
+      setErrorMsg(err.message || 'Unable to submit enquiry. Please check your details and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -44,7 +106,7 @@ export default function ContactFormSection() {
           <div className="col-lg-7" data-aos="fade-up" data-aos-duration="1000">
             <div className="contact-wrapper h-100">
               <h3>Get In Touch</h3>
-              <form id="contact-form" className="contact-form" onSubmit={onFormSubmit}>
+              <form id="contact-form" className="contact-form" onSubmit={onFormSubmit} noValidate>
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="form-group">
@@ -72,19 +134,18 @@ export default function ContactFormSection() {
                       <label htmlFor="contact-phone" className="contact-field-label">
                         Phone Number*
                       </label>
-                      <div className="contact-input-wrap">
-                        <input
-                          id="contact-phone"
-                          type="tel"
-                          className="form_control"
-                          placeholder="Enter your phone number"
-                          name="phone"
-                          required
-                        />
-                        <span className="contact-input-icon" aria-hidden="true">
-                          <i className="far fa-phone" />
-                        </span>
-                      </div>
+                      <PhoneInputField
+                        id="contact-phone"
+                        name="phone"
+                        variant="contact"
+                        countryCode={phoneCountry}
+                        onCountryChange={setPhoneCountry}
+                        value={phoneNumber}
+                        onChange={setPhoneNumber}
+                        placeholder="Enter phone number"
+                        showIcon
+                        required
+                      />
                     </div>
                   </div>
 
@@ -122,7 +183,7 @@ export default function ContactFormSection() {
                           onChange={handleServiceChange}
                           required
                         >
-                          {SERVICE_OPTIONS.map((serviceName) => (
+                          {serviceOptions.map((serviceName) => (
                             <option key={serviceName} value={serviceName}>
                               {serviceName}
                             </option>
@@ -184,10 +245,15 @@ export default function ContactFormSection() {
 
                   <div className="col-lg-12">
                     <div className="form-group text-center mb-0">
-                      <button className="theme-btn style-one">
-                        Send Message
+                      <button className="theme-btn style-one" disabled={submitting}>
+                        {submitting ? 'Sending...' : 'Send Message'}
                         <i className="far fa-arrow-right" />
                       </button>
+                      {errorMsg && (
+                        <p className="contact-form-notice" style={{ color: '#DC2626' }} role="alert">
+                          {errorMsg}
+                        </p>
+                      )}
                       {notice && <p className="contact-form-notice" role="status">{notice}</p>}
                     </div>
                   </div>

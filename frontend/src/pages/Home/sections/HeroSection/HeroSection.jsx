@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import ThemeButton from '../../../../components/common/ThemeButton/ThemeButton';
-import { heroReviews, heroSlides } from '../../../../data/home';
 import useSlick from '../../../../hooks/useSlick';
 import { PATHS } from '../../../../routes/paths';
+import { resolveMediaUrl } from '../../../../services/api';
 import { bgImage } from '../../../../utils/bgImage';
+import { FALLBACK_IMAGE_SRC } from '../../../../utils/imageFallback';
 import './HeroSection.css';
 
 const WORD_CYCLE_MS = 2600;
@@ -48,6 +49,8 @@ function RotatingAccentWord({ words }) {
     return () => clearInterval(timer);
   }, [words]);
 
+  if (!words || words.length === 0) return null;
+
   const current = words[index];
   const previous = prevIndex !== null ? words[prevIndex] : null;
 
@@ -69,11 +72,27 @@ function RotatingAccentWord({ words }) {
 }
 
 function HeroSlide({ slide }) {
-  const { background, tagLine, titleLine1, titleLine2, titleAccents, description } = slide;
+  const { background, tagLine, titleLine1, titleLine2, titleAccents, description, ctaText, ctaLink } = slide;
+  const bgUrl = resolveMediaUrl(background);
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [bgUrl]);
+
+  const activeBg = imgFailed || !bgUrl ? FALLBACK_IMAGE_SRC : bgUrl;
 
   return (
     <div className="single-slider">
-      <div className="image-layer bg_cover" style={bgImage(background)} />
+      <div className="image-layer bg_cover" style={bgImage(activeBg)} />
+      {bgUrl && !imgFailed && (
+        <img
+          src={bgUrl}
+          alt=""
+          style={{ display: 'none' }}
+          onError={() => setImgFailed(true)}
+        />
+      )}
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-xl-10 col-12">
@@ -91,7 +110,9 @@ function HeroSlide({ slide }) {
               </h1>
               <p>{description}</p>
               <div className="renvia-button">
-                <ThemeButton to={PATHS.services}>Explore Services</ThemeButton>
+                <ThemeButton to={ctaLink || PATHS.services}>
+                  {ctaText || 'Explore Services'}
+                </ThemeButton>
               </div>
             </div>
           </div>
@@ -101,9 +122,9 @@ function HeroSlide({ slide }) {
   );
 }
 
-function HeroReviewMarquee() {
-  if (!heroReviews || heroReviews.length === 0) return null;
-  const loopReviews = [...heroReviews, ...heroReviews];
+function HeroReviewMarquee({ reviews }) {
+  if (!reviews || reviews.length === 0) return null;
+  const loopReviews = [...reviews, ...reviews];
 
   return (
     <div className="hero-marquee-wrap" aria-label="Verified client reviews">
@@ -112,7 +133,7 @@ function HeroReviewMarquee() {
           <article
             className="hero-review-card"
             key={`${review.id}-${idx}`}
-            aria-hidden={idx >= heroReviews.length}
+            aria-hidden={idx >= reviews.length}
           >
             <div className="hero-review-head">
               <div className="hero-review-author">
@@ -132,7 +153,7 @@ function HeroReviewMarquee() {
   );
 }
 
-export default function HeroSection() {
+export default function HeroSection({ slides = [], reviews = [] }) {
   const dotsRef = useRef(null);
   const sliderRef = useSlick(() => ({
     dots: true,
@@ -140,19 +161,30 @@ export default function HeroSection() {
     appendDots: dotsRef.current,
     cssEase: 'cubic-bezier(0.7, 0, 0.3, 1)',
   }));
-  const hasReviews = heroReviews && heroReviews.length > 0;
+
+  if (!slides || slides.length === 0) return null;
+  const hasReviews = reviews && reviews.length > 0;
 
   return (
     <section className={`renvia-hero_one${hasReviews ? '' : ' renvia-hero_one--no-marquee'}`}>
       <div className="hero-stage">
         <div className="hero-dots" ref={dotsRef} />
-        <div className="hero-slider" ref={sliderRef}>
-          {heroSlides.map((slide) => (
+        <div
+          className="hero-slider"
+          ref={sliderRef}
+          key={slides
+            .map(
+              (s) =>
+                `${s.dbId ?? s.id}:${s.background}:${s.tagLine}:${s.titleLine1}:${s.titleLine2}:${(s.titleAccents || []).join(',')}:${s.ctaText}:${s.ctaLink}`,
+            )
+            .join('|')}
+        >
+          {slides.map((slide) => (
             <HeroSlide key={slide.id} slide={slide} />
           ))}
         </div>
       </div>
-      <HeroReviewMarquee />
+      <HeroReviewMarquee reviews={reviews} />
     </section>
   );
 }

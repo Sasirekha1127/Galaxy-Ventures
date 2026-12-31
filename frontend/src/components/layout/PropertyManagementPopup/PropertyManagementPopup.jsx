@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import heroVillaImage from '../../../assets/images/home/hero/hero-bg1.jpg';
-import { popupIntroContent } from '../../../data/services';
+import { useSite } from '../../../context/SiteContext';
 import { scrollPageToTop } from '../../../hooks/useSmoothScroll';
 import { PATHS, getServiceDetailPath } from '../../../routes/paths';
+import { resolveMediaUrl } from '../../../services/api';
 import { ScrollSmoother } from '../../../utils/gsap';
+import { handleImageError } from '../../../utils/imageFallback';
 import './PropertyManagementPopup.css';
-
-const POPUP_DELAY_MS = 10000;
 
 const SUB_SERVICE_ICONS = {
   'legal-opinion': (
@@ -83,6 +82,10 @@ export function PropertyManagementCard({
   onEnquire,
   onNavigate,
 }) {
+  const { settings, popupServices } = useSite();
+  const bannerUrl = resolveMediaUrl(settings?.popupBannerImage);
+  const subServices = popupServices || [];
+
   const handleServiceClick = () => {
     onNavigate?.();
     scrollPageToTop();
@@ -106,11 +109,14 @@ export function PropertyManagementCard({
 
       {/* Curved Brand + Villa Banner */}
       <header className="pm-pop__banner">
-        <img
-          src={heroVillaImage}
-          alt="Managed residential property"
-          className="pm-pop__banner-img"
-        />
+        {bannerUrl && (
+          <img
+            src={bannerUrl}
+            alt="Managed residential property"
+            className="pm-pop__banner-img"
+            onError={handleImageError}
+          />
+        )}
         <svg
           className="pm-pop__banner-curve"
           viewBox="0 0 560 205"
@@ -118,7 +124,13 @@ export function PropertyManagementCard({
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id={embedded ? 'pmCardNavyGrad' : 'pmPopNavyGrad'} x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient
+              id={embedded ? 'pmCardNavyGrad' : 'pmPopNavyGrad'}
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
               <stop offset="0%" stopColor="#0D2847" />
               <stop offset="100%" stopColor="#142D4E" />
             </linearGradient>
@@ -149,17 +161,17 @@ export function PropertyManagementCard({
             <rect x="21" y="13" width="6" height="7" rx="0.5" />
           </svg>
           <h2 id={embedded ? undefined : 'pm-pop-title'} className="pm-pop__brand-name">
-            <span>Galaxy</span>
-            <span className="is-accent">Ventures</span>
+            <span>{settings?.popupBrandLine1 || 'Galaxy'}</span>
+            <span className="is-accent">{settings?.popupBrandLine2 || 'Ventures'}</span>
           </h2>
-          <span className="pm-pop__brand-tag">Quick Snap</span>
+          <span className="pm-pop__brand-tag">{settings?.popupQuickTag || 'Quick Snap'}</span>
         </div>
       </header>
 
       {/* 9-Service Pill Grid */}
       <div className="pm-pop__body">
         <div className="pm-pop__grid">
-          {popupIntroContent.subServices.map((item, idx) => (
+          {subServices.map((item, idx) => (
             <Link
               key={item.id}
               to={getServiceDetailPath(item.id)}
@@ -176,7 +188,7 @@ export function PropertyManagementCard({
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  {SUB_SERVICE_ICONS[item.id]}
+                  {SUB_SERVICE_ICONS[item.id] || SUB_SERVICE_ICONS['legal-opinion']}
                 </svg>
               </span>
               <span className="pm-pop__card-title">{item.title}</span>
@@ -189,7 +201,7 @@ export function PropertyManagementCard({
       {!embedded ? (
         <footer className="pm-pop__footer">
           <button type="button" className="pm-pop__btn-primary" onClick={onEnquire}>
-            <span>Enquire Now</span>
+            <span>{settings?.popupEnquireBtnText || 'Enquire Now'}</span>
             <i className="far fa-arrow-right" aria-hidden="true" />
           </button>
           <Link
@@ -197,7 +209,7 @@ export function PropertyManagementCard({
             className="pm-pop__btn-secondary"
             onClick={handleServiceClick}
           >
-            <span>Explore Our Services</span>
+            <span>{settings?.popupExploreBtnText || 'Explore Services'}</span>
             <i className="far fa-arrow-right" aria-hidden="true" />
           </Link>
         </footer>
@@ -208,7 +220,7 @@ export function PropertyManagementCard({
             className="pm-pop__btn-secondary"
             onClick={handleServiceClick}
           >
-            <span>Explore Our Services</span>
+            <span>{settings?.popupExploreBtnText || 'Explore Services'}</span>
             <i className="far fa-arrow-right" aria-hidden="true" />
           </Link>
         </footer>
@@ -222,10 +234,15 @@ export default function PropertyManagementPopup({
   blockAutoOpen = false,
   onEnquire,
 }) {
+  const { settings, popupServices } = useSite();
   const [open, setOpen] = useState(false);
   const hasShownRef = useRef(false);
   const blockRef = useRef(blockAutoOpen);
   blockRef.current = blockAutoOpen;
+
+  const popupDelayMs = Number(settings?.popupDelayMs ?? 10000);
+  const popupEnabled = settings?.popupEnabled !== false;
+  const readyToSchedule = Boolean(settings) && popupEnabled && popupServices.length > 0;
 
   useEffect(() => {
     try {
@@ -236,7 +253,7 @@ export default function PropertyManagementPopup({
   }, []);
 
   useEffect(() => {
-    if (!isHome) {
+    if (!isHome || !readyToSchedule) {
       setOpen(false);
       return undefined;
     }
@@ -253,7 +270,7 @@ export default function PropertyManagementPopup({
         if (blockRef.current || hasShownRef.current) return;
         hasShownRef.current = true;
         setOpen(true);
-      }, POPUP_DELAY_MS);
+      }, popupDelayMs);
     };
 
     if (document.readyState !== 'loading') {
@@ -266,7 +283,7 @@ export default function PropertyManagementPopup({
       window.clearTimeout(timerId);
       window.removeEventListener('DOMContentLoaded', startTimer);
     };
-  }, [isHome]);
+  }, [isHome, readyToSchedule, popupDelayMs]);
 
   const markClosed = () => {
     hasShownRef.current = true;

@@ -1,0 +1,213 @@
+.gv-gal-hero {
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #fafbfd 0%, #ffffff 78%, #f7f9fc 100%);
+  padding: clamp(114px, 11vw, 142px) clamp(16px, 3vw, 40px) clamp(44px, 5vw, 72px);
+}
+
+.gv-gal-hero__canvas {
+  position: relative;
+  width: min(100%, 1320px);
+  height: clamp(580px, 54vw, 680px);
+  margin: 0 auto;
+}
+
+/* Orbiting card stage stays strictly underneath the central heading */
+.gv-collage-orbit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* Center heading + crisp halo always rendered cleanly ABOVE orbiting images */
+.gv-gal-hero__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+  text-align: center;
+  width: min(92%, 520px);
+  pointer-events: none;
+}
+
+.gv-gal-hero__backdrop-glow {
+  position: absolute;
+  inset: -44px -62px;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.98) 46%,
+    rgba(255, 255, 255, 0.88) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.gv-gal-hero__title {
+  margin: 0 0 12px;
+  font-size: clamp(44px, 5.4vw, 80px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--heading-color, #142d4e);
+  text-shadow: 0 4px 18px rgba(255, 255, 255, 0.95);
+}
+
+.gv-gal-hero__title span {
+  display: block;
+}
+
+.gv-gal-hero__title em {
+  font-style: normal;
+  color: var(--primary-color, #168c8c);
+}
+
+.gv-gal-hero__subtitle {
+  max-width: 390px;
+  margin: 0 auto;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.55;
+  font-weight: 600;
+  color: #3f5266;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+}
+
+/* Individual Orbiting Collage Card */
+.gv-collage-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 0;
+  border: 2.5px solid rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e6ecf3;
+  box-shadow:
+    0 18px 40px -10px rgba(20, 45, 78, 0.22),
+    0 6px 14px rgba(20, 45, 78, 0.08);
+  cursor: pointer;
+  z-index: 6;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.gv-collage-card.is-inner {
+  z-index: 3;
+  opacity: 0.72;
+  filter: blur(0.6px) saturate(0.95);
+  box-shadow: 0 12px 28px -8px rgba(20, 45, 78, 0.14);
+}
+
+.gv-collage-card--portrait {
+  width: clamp(104px, 10.5vw, 144px);
+  aspect-ratio: 3 / 3.9;
+}
+
+.gv-collage-card--landscape {
+  width: clamp(128px, 13.5vw, 186px);
+  aspect-ratio: 16 / 10.5;
+}
+
+.gv-collage-card--square {
+  width: clamp(110px, 11vw, 152px);
+  aspect-ratio: 1 / 1;
+}
+
+.gv-collage-card.is-inner.gv-collage-card--portrait {
+  width: clamp(86px, 8.5vw, 116px);
+}
+
+.gv-collage-card.is-inner.gv-collage-card--landscape {
+  width: clamp(106px, 11vw, 148px);
+}
+
+.gv-collage-card.is-inner.gv-collage-card--square {
+  width: clamp(90px, 9vw, 122px);
+}
+
+.gv-collage-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gv-collage-card:hover,
+.gv-collage-card:focus-visible {
+  z-index: 20;
+  opacity: 1;
+  filter: none;
+  border-color: var(--primary-color, #168c8c);
+  box-shadow:
+    0 26px 52px -10px rgba(20, 45, 78, 0.32),
+    0 0 0 3px rgba(22, 140, 140, 0.25);
+}
+
+.gv-collage-card:hover img,
+.gv-collage-card:focus-visible img {
+  transform: scale(1.07);
+}
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+  .gv-gal-hero__canvas {
+    height: clamp(520px, 60vw, 600px);
+  }
+
+  .gv-collage-card {
+    border-radius: 14px;
+  }
+}
+
+/* Mobile Layout: smooth compact ring with text prominently centered on top */
+@media (max-width: 767.98px) {
+  .gv-gal-hero {
+    padding: 104px 12px 36px;
+  }
+
+  .gv-gal-hero__canvas {
+    height: 460px;
+  }
+
+  .gv-gal-hero__title {
+    font-size: 38px;
+  }
+
+  .gv-gal-hero__subtitle {
+    font-size: 13px;
+    max-width: 280px;
+  }
+
+  .gv-collage-card {
+    border-radius: 12px;
+    border-width: 2px;
+  }
+
+  .gv-collage-card--portrait {
+    width: 76px;
+  }
+
+  .gv-collage-card--landscape {
+    width: 96px;
+  }
+
+  .gv-collage-card--square {
+    width: 80px;
+  }
+
+  .gv-collage-card.is-inner.gv-collage-card--portrait {
+    width: 64px;
+  }
+
+  .gv-collage-card.is-inner.gv-collage-card--landscape {
+    width: 78px;
+  }
+
+  .gv-collage-card.is-inner.gv-collage-card--square {
+    width: 66px;
+  }
+}

@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
-import { services } from '../../../data/services';
+import { useSite } from '../../../context/SiteContext';
 import { PATHS, getServiceDetailPath } from '../../../routes/paths';
 import BrandWordmark from '../../common/BrandWordmark/BrandWordmark';
 import './OffcanvasPanel.css';
 
 export default function OffcanvasPanel({ open, onClose }) {
+  const { settings, popupServices } = useSite();
+  const serviceList = popupServices || [];
+
   return (
     <div className={`renvia-offcanvas-panel${open ? ' panel-on' : ''}`}>
       <div className="offcanvas-panel-inner">
@@ -18,16 +21,18 @@ export default function OffcanvasPanel({ open, onClose }) {
         </div>
         <div className="offcanvas-body">
           <div className="panel-box mb-40">
-            <h4 className="panel-widget-title mb-10">Galaxy Ventures</h4>
+            <h4 className="panel-widget-title mb-10">{settings?.siteName || 'Galaxy Ventures'}</h4>
             <p>
-              Dedicated Property Management covering legal verification, site photo inspections,
-              tenancy management, maintenance, and plot security.
+              {settings?.footerAboutText ||
+                'Dedicated Property Management covering legal verification, site photo inspections, tenancy management, maintenance, and plot security.'}
             </p>
           </div>
           <div className="panel-box mb-40">
-            <h4 className="panel-widget-title mb-20">Property Management Services</h4>
+            <h4 className="panel-widget-title mb-20">
+              {settings?.footerServicesTitle || 'Property Management Services'}
+            </h4>
             <ul className="list-unstyled">
-              {services.map((service) => (
+              {serviceList.map((service) => (
                 <li key={service.id} className="mb-10">
                   <Link to={getServiceDetailPath(service.id)} onClick={onClose}>
                     {service.number}. {service.title}

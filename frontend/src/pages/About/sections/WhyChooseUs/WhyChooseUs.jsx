@@ -1,19 +1,15 @@
 import { useEffect, useRef } from 'react';
-import image from '../../../../assets/images/home/reveal/reveal-1.jpg';
+import { resolveMediaUrl } from '../../../../services/api';
+import { FALLBACK_IMAGE_SRC, handleImageError } from '../../../../utils/imageFallback';
 import './WhyChooseUs.css';
 
-const TITLE = 'Complete Property Management & Asset Protection';
-
-const POINTS = [
-  'One dedicated team across all 9 management services',
-  'Scheduled on-site visits with clear photo updates',
-  'Legal opinion, due diligence & document recovery care',
-];
-
-export default function WhyChooseUs() {
+export default function WhyChooseUs({ content }) {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    const elRoot = sectionRef.current;
+    if (!elRoot || !content) return undefined;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -26,9 +22,18 @@ export default function WhyChooseUs() {
       { threshold: 0.3 },
     );
 
-    sectionRef.current.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    elRoot.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [content]);
+
+  if (!content) return null;
+
+  const titleWords = String(content.dedicatedTitle || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const points = content.dedicatedPoints || [];
+  const imageUrl = resolveMediaUrl(content.dedicatedImage);
 
   return (
     <section ref={sectionRef} className="wcu pt-115 pb-105">
@@ -39,7 +44,11 @@ export default function WhyChooseUs() {
               <div className="wcu-build" role="img" aria-label="Galaxy Ventures managed residential property">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <div className="wcu-tower" style={{ '--i': i }} key={i}>
-                    <img src={image} alt="" />
+                    <img
+                      src={imageUrl || FALLBACK_IMAGE_SRC}
+                      alt=""
+                      onError={handleImageError}
+                    />
                   </div>
                 ))}
               </div>
@@ -48,24 +57,22 @@ export default function WhyChooseUs() {
 
           <div className="col-xl-6 col-lg-8">
             <div className="wcu-content" data-reveal>
-              <span className="wcu-label">Dedicated Property Care</span>
+              <span className="wcu-label">{content.dedicatedLabel}</span>
 
               <h2 className="wcu-title">
-                {TITLE.split(' ').map((word, i) => (
-                  <span key={word}>
-                    <span className="wcu-word" style={{ '--i': i }}>{word}</span>{' '}
+                {titleWords.map((word, i) => (
+                  <span key={`${word}-${i}`}>
+                    <span className="wcu-word" style={{ '--i': i }}>
+                      {word}
+                    </span>{' '}
                   </span>
                 ))}
               </h2>
 
-              <p className="wcu-lead">
-                Galaxy Ventures is dedicated exclusively to Property Management—protecting your
-                homes, apartments, open plots, and commercial units through verified legal checks,
-                regular site inspections, vetted tenants, and dependable upkeep.
-              </p>
+              <p className="wcu-lead">{content.dedicatedLead}</p>
 
               <ul className="wcu-list">
-                {POINTS.map((point, i) => (
+                {points.map((point, i) => (
                   <li style={{ '--i': i }} key={point}>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M5 12.5l4.5 4.5L19 7.5" />

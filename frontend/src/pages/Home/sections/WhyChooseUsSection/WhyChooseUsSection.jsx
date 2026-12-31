@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import SectionTitle from '../../../../components/common/SectionTitle/SectionTitle';
-import { whyChooseUs } from '../../../../data/home';
 import './WhyChooseUsSection.css';
 
 const ICONS = {
@@ -47,10 +46,17 @@ const ICONS = {
   ),
 };
 
-export default function WhyChooseUsSection() {
+export default function WhyChooseUsSection({
+  label = 'Why Choose Us',
+  title = 'Why Property Owners Choose Galaxy Ventures',
+  items = [],
+}) {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl || items.length === 0) return undefined;
+
     let nextSlot = 0;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -68,9 +74,11 @@ export default function WhyChooseUsSection() {
       { threshold: 0.35 },
     );
 
-    sectionRef.current.querySelectorAll('.home-why-item').forEach((el) => observer.observe(el));
+    sectionEl.querySelectorAll('.home-why-item').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [items]);
+
+  if (!items || items.length === 0) return null;
 
   return (
     <section ref={sectionRef} className="home-why-choose pt-115 pb-80">
@@ -78,8 +86,8 @@ export default function WhyChooseUsSection() {
         <div className="row justify-content-center">
           <div className="col-lg-8">
             <SectionTitle
-              label="Why Choose Us"
-              title="Why Property Owners Choose Galaxy Ventures"
+              label={label}
+              title={title}
               className="text-center mb-60"
               before
             />
@@ -87,11 +95,13 @@ export default function WhyChooseUsSection() {
         </div>
 
         <div className="row justify-content-center">
-          {whyChooseUs.map(({ id, icon, title, description }) => (
+          {items.map(({ id, icon, title: itemTitle, description }) => (
             <div className="col-lg-4 col-md-6" key={id}>
               <div className="home-why-item mb-50">
-                <div className={`home-why-icon home-why-icon--${icon}`}>{ICONS[icon]}</div>
-                <h5 className="home-why-title">{title}</h5>
+                <div className={`home-why-icon home-why-icon--${icon}`}>
+                  {ICONS[icon] || ICONS.document}
+                </div>
+                <h5 className="home-why-title">{itemTitle}</h5>
                 <p className="home-why-desc">{description}</p>
               </div>
             </div>

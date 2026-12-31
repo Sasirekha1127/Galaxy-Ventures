@@ -1,0 +1,618 @@
+/* Why Choose Us — Translucent Teal & Navy Acrylic Staircase Studio Composition (Galaxy Ventures Theme) */
+
+.nri-glass-wcu {
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 45%, #e8eff6 100%);
+  padding: clamp(56px, 6vw, 84px) 0 clamp(68px, 7vw, 100px);
+  color: var(--heading-color, #142d4e);
+}
+
+/* Top Display Banner matching Galaxy Ventures typography & palette */
+.nri-glass-wcu__top-head {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-bottom: clamp(14px, 2vw, 26px);
+}
+
+.nri-glass-wcu__display {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--heading-color, #142d4e);
+}
+
+.nri-glass-wcu__display span {
+  color: var(--primary-color, #168c8c);
+}
+
+.nri-glass-wcu__subline {
+  margin: 10px 0 0;
+  font-size: clamp(11px, 1.05vw, 13.5px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-color, #526273);
+}
+
+/* Proportional 16:9.5 Studio Canvas using percentage coordinates (GPU-stabilized under ScrollSmoother) */
+.nri-glass-wcu__stage {
+  position: relative;
+  width: min(100%, 1340px);
+  aspect-ratio: 16 / 9.5;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 24px 56px rgba(20, 45, 78, 0.08);
+  background-color: #eef2f7;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ============ Background layers ============ */
+.nri-glass-wcu__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: saturate(0.9) contrast(1.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+.nri-glass-wcu__tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 72% 45%, rgba(29, 166, 166, 0.32), rgba(29, 166, 166, 0) 70%),
+    linear-gradient(100deg, rgba(20, 45, 78, 0) 30%, rgba(20, 45, 78, 0.22) 100%);
+}
+
+.nri-glass-wcu__bg-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(245, 247, 250, 0.78) 0%, rgba(245, 247, 250, 0) 15%),
+    linear-gradient(90deg, rgba(241, 246, 251, 0.56) 0%, rgba(241, 246, 251, 0) 28%),
+    linear-gradient(0deg, rgba(232, 239, 246, 0.35) 0%, rgba(232, 239, 246, 0) 18%);
+}
+
+.nri-glass-wcu__rays {
+  position: absolute;
+  top: -25%;
+  right: -12%;
+  width: 70%;
+  height: 150%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0) 36px,
+    rgba(255, 255, 255, 0.28) 62px,
+    rgba(255, 255, 255, 0) 96px
+  );
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(to bottom left, #000 12%, transparent 72%);
+  mask-image: linear-gradient(to bottom left, #000 12%, transparent 72%);
+}
+
+.nri-glass-wcu__glow {
+  position: absolute;
+  z-index: 4;
+  left: 36%;
+  top: 38%;
+  width: 54%;
+  height: 58%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(29, 166, 166, 0.26), rgba(29, 166, 166, 0) 75%);
+}
+
+.nri-glass-wcu__bokeh {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.nri-glass-wcu__bokeh span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(110, 224, 220, 0.35) 45%, rgba(110, 224, 220, 0) 72%);
+  opacity: 0.42;
+}
+
+/* Left Introductory Column tucked cleanly below the sleeve */
+.nri-glass-wcu__intro {
+  position: absolute;
+  left: 4.5%;
+  bottom: 7%;
+  z-index: 6;
+  width: min(36%, 430px);
+}
+
+.nri-glass-wcu__stage.is-revealed .nri-glass-wcu__intro {
+  animation: nri-intro-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.nri-glass-wcu__badge {
+  display: inline-grid;
+  place-items: center;
+  width: clamp(44px, 3.8vw, 56px);
+  height: clamp(44px, 3.8vw, 56px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(22, 140, 140, 0.35);
+  color: var(--primary-color, #168c8c);
+  box-shadow: 0 10px 24px rgba(20, 45, 78, 0.12);
+  margin-bottom: clamp(10px, 1.1vw, 16px);
+}
+
+.nri-glass-wcu__badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nri-glass-wcu__eyebrow {
+  display: block;
+  font-size: clamp(11px, 0.9vw, 12.5px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-color, #168c8c);
+  margin-bottom: 8px;
+}
+
+.nri-glass-wcu__lead {
+  margin: 0 0 clamp(14px, 1.3vw, 20px);
+  font-size: clamp(14px, 1.25vw, 18.5px);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--heading-color, #142d4e);
+}
+
+.nri-glass-wcu__rule {
+  display: block;
+  width: 44px;
+  height: 2px;
+  background: var(--primary-color, #168c8c);
+  margin-bottom: clamp(16px, 1.6vw, 24px);
+}
+
+.nri-glass-wcu__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(10px, 0.95vw, 14px) clamp(16px, 1.6vw, 24px);
+  border-radius: 999px;
+  border: 1.5px solid var(--heading-color, #142d4e);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--heading-color, #142d4e);
+  font-size: clamp(10.5px, 0.85vw, 12.5px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.nri-glass-wcu__cta:hover {
+  background: var(--primary-color, #168c8c);
+  border-color: var(--primary-color, #168c8c);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ============ Translucent Teal-Navy 3D Glass Staircase ============ */
+.nri-glass-wcu__stack {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.nri-glass-block {
+  position: absolute;
+  width: 39.5%;
+  height: 19.2%;
+  min-height: 84px;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  /* Steady rotated GPU hit-box: keeps z-index fixed during scroll so overlapping edges never fight/flicker */
+  transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: var(--z, 2);
+}
+
+.nri-glass-wcu__stage.is-revealed .nri-glass-block {
+  animation: nri-block-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) backwards;
+}
+
+/* Pre-painted ground shadow layer (opacity-only transition prevents scroll repaint flicker) */
+.nri-glass-block::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -14px;
+  height: 18px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(20, 45, 78, 0.42), rgba(20, 45, 78, 0));
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scaleX(0.82);
+  backface-visibility: hidden;
+  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nri-glass-block:hover,
+.nri-glass-block:focus-visible {
+  z-index: 20;
+}
+
+.nri-glass-block:hover::after,
+.nri-glass-block:focus-visible::after {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scaleX(1);
+}
+
+/* Exact alignment: Block 1 meets thumb/forefinger pinch with clear cushion below Block 5 */
+.nri-glass-block--1 {
+  left: 49.4%;
+  top: 22%;
+  --rot: -7deg;
+  --z: 7;
+}
+
+.nri-glass-block--2 {
+  left: 51.8%;
+  top: 35.2%;
+  --rot: -3deg;
+  --z: 6;
+}
+
+.nri-glass-block--3 {
+  left: 47.4%;
+  top: 48.2%;
+  --rot: -3.4deg;
+  --z: 5;
+}
+
+.nri-glass-block--4 {
+  left: 44.6%;
+  top: 60.8%;
+  --rot: 4.8deg;
+  --z: 4;
+}
+
+.nri-glass-block--5 {
+  left: 41.2%;
+  top: 72.6%;
+  --rot: 6deg;
+  --z: 3;
+}
+
+/* Physical 3D Teal-Navy Acrylic Glass Body + Beveled Refraction Rim (static shadow; compositor-only hover) */
+.nri-glass-block__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1px auto;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  padding: clamp(12px, 1.25vw, 18px) clamp(16px, 1.9vw, 26px);
+  border-radius: clamp(12px, 1.25vw, 18px);
+  overflow: hidden;
+  background:
+    linear-gradient(142deg,
+      rgba(29, 166, 166, 0.88) 0%,
+      rgba(18, 118, 126, 0.84) 45%,
+      rgba(20, 45, 78, 0.94) 100%);
+  border: 1.5px solid rgba(198, 246, 244, 0.78);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(132, 236, 232, 0.56),
+    inset 4px 0 7px rgba(220, 252, 250, 0.52),
+    inset -6px 0 10px rgba(13, 32, 57, 0.42),
+    0 4px 0 -1px rgba(15, 96, 104, 0.58),
+    0 6px 0 -1px rgba(190, 244, 242, 0.56),
+    0 20px 34px -10px rgba(20, 45, 78, 0.34),
+    0 8px 18px rgba(22, 140, 140, 0.22);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  pointer-events: none;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top diagonal studio gloss sheen + hover highlight (uses opacity transition instead of box-shadow repaint) */
+.nri-glass-block__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.08) 32%,
+      rgba(255, 255, 255, 0) 56%);
+  pointer-events: none;
+}
+
+/* Bottom aqua caustics highlight (brightens on hover via opacity only — zero texture repaint) */
+.nri-glass-block__inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(228, 255, 253, 0.9),
+    inset 0 -14px 26px rgba(77, 212, 207, 0.42);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+/* Smooth GPU-only hover lift inside steady rotated hit-box */
+.nri-glass-block:hover .nri-glass-block__inner,
+.nri-glass-block:focus-visible .nri-glass-block__inner {
+  transform: translate3d(0, -6px, 0) scale(1.022);
+}
+
+.nri-glass-block:hover .nri-glass-block__inner::after,
+.nri-glass-block:focus-visible .nri-glass-block__inner::after {
+  opacity: 1;
+}
+
+/* Shine sweep across the glass on hover */
+.nri-glass-block__shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.52) 50%, rgba(255, 255, 255, 0) 62%);
+  transform: translate3d(-130%, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.nri-glass-block:hover .nri-glass-block__shine,
+.nri-glass-block:focus-visible .nri-glass-block__shine {
+  transform: translate3d(130%, 0, 0);
+  transition: transform 0.78s ease;
+}
+
+.nri-glass-block__copy,
+.nri-glass-block__divider,
+.nri-glass-block__icon {
+  position: relative;
+  z-index: 1;
+}
+
+.nri-glass-block__copy h3 {
+  margin: 0 0 3px;
+  font-size: clamp(14px, 1.38vw, 20px);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(10, 28, 52, 0.35);
+}
+
+.nri-glass-block__copy p {
+  margin: 0;
+  font-size: clamp(10.5px, 0.85vw, 12.5px);
+  line-height: 1.38;
+  color: rgba(244, 251, 255, 0.92);
+}
+
+.nri-glass-block__divider {
+  width: 1px;
+  height: 70%;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.nri-glass-block__icon {
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  color: #ffffff;
+}
+
+.nri-glass-block__icon svg {
+  width: clamp(26px, 2.7vw, 40px);
+  height: clamp(26px, 2.7vw, 40px);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nri-glass-block:hover .nri-glass-block__icon svg,
+.nri-glass-block:focus-visible .nri-glass-block__icon svg {
+  transform: translate3d(0, 0, 0) scale(1.12) rotate(-6deg);
+}
+
+/* ============ One-Time Entrance Keyframes (transform-only, never hides opacity) ============ */
+@keyframes nri-intro-rise {
+  from {
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nri-block-enter {
+  from {
+    transform: translate3d(0, 18px, 0) rotate(var(--rot, 0deg));
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
+  }
+}
+
+/* ============ Tablet Adjustments (768px - 991px) ============ */
+@media (max-width: 991.98px) {
+  .nri-glass-wcu__stage {
+    aspect-ratio: 16 / 10.5;
+  }
+
+  .nri-glass-block {
+    width: 44%;
+    height: 19%;
+    min-height: 82px;
+  }
+
+  .nri-glass-block--1 { left: 49%; top: 21%; }
+  .nri-glass-block--2 { left: 50.5%; top: 36.5%; }
+  .nri-glass-block--3 { left: 47%; top: 52%; }
+  .nri-glass-block--4 { left: 44.5%; top: 67%; }
+  .nri-glass-block--5 { left: 42%; top: 81%; }
+}
+
+/* ============ Mobile: Responsive Stacked Teal-Navy Glass Staircase (< 768px) ============ */
+@media (max-width: 767.98px) {
+  .nri-glass-wcu {
+    padding: 56px 0 64px;
+  }
+
+  .nri-glass-wcu__stage {
+    aspect-ratio: auto;
+    border-radius: 0;
+    padding: 12px 16px 10px;
+    overflow: visible;
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  .nri-glass-wcu__bg {
+    opacity: 0.32;
+    object-position: left top;
+  }
+
+  .nri-glass-wcu__bg-fade {
+    background: linear-gradient(180deg, rgba(245, 247, 250, 0.88) 0%, rgba(232, 239, 246, 0.78) 100%);
+  }
+
+  .nri-glass-wcu__tint,
+  .nri-glass-wcu__rays,
+  .nri-glass-wcu__glow,
+  .nri-glass-wcu__bokeh {
+    display: none;
+  }
+
+  .nri-glass-wcu__intro {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  .nri-glass-wcu__badge {
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 12px;
+  }
+
+  .nri-glass-wcu__eyebrow {
+    font-size: 12px;
+  }
+
+  .nri-glass-wcu__lead {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+
+  .nri-glass-wcu__rule {
+    margin: 0 auto 18px;
+  }
+
+  .nri-glass-wcu__cta {
+    font-size: 11.5px;
+    padding: 11px 20px;
+  }
+
+  .nri-glass-wcu__stack {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .nri-glass-block {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: min(100%, 420px);
+    height: auto;
+    min-height: 88px;
+  }
+
+  .nri-glass-block:hover .nri-glass-block__inner,
+  .nri-glass-block:focus-visible .nri-glass-block__inner {
+    transform: translate3d(0, -4px, 0) scale(1.02);
+  }
+
+  .nri-glass-block::after {
+    bottom: -10px;
+    height: 12px;
+  }
+
+  .nri-glass-block--1 { --rot: -1.8deg; }
+  .nri-glass-block--2 { --rot: 1.2deg; }
+  .nri-glass-block--3 { --rot: -1.4deg; }
+  .nri-glass-block--4 { --rot: 1.4deg; }
+  .nri-glass-block--5 { --rot: -0.8deg; }
+
+  .nri-glass-block__inner {
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+  }
+
+  .nri-glass-block__copy h3 {
+    font-size: 16px;
+  }
+
+  .nri-glass-block__copy p {
+    font-size: 12.5px;
+  }
+
+  .nri-glass-block__icon svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  .nri-glass-wcu__stage.is-revealed .nri-glass-wcu__intro,
+  .nri-glass-wcu__stage.is-revealed .nri-glass-block {
+    animation: none;
+  }
+
+  .nri-glass-block,
+  .nri-glass-block::after,
+  .nri-glass-block__inner,
+  .nri-glass-block__icon svg {
+    transition-duration: 0.01s;
+  }
+
+  .nri-glass-block__shine {
+    display: none;
+  }
+}

@@ -1,15 +1,16 @@
 import { useLayoutEffect, useRef } from 'react';
 import SectionTitle from '../../../../components/common/SectionTitle/SectionTitle';
-import { workSteps } from '../../../../data/about';
+import { resolveMediaUrl } from '../../../../services/api';
 import { gsap, ScrollTrigger } from '../../../../utils/gsap';
+import { FALLBACK_IMAGE_SRC, handleImageError } from '../../../../utils/imageFallback';
 import './WorkProcess.css';
 
-export default function WorkProcess() {
+export default function WorkProcess({ content, steps = [] }) {
   const stackRef = useRef(null);
 
   useLayoutEffect(() => {
     const stack = stackRef.current;
-    if (!stack) return undefined;
+    if (!stack || steps.length < 2) return undefined;
 
     const mm = gsap.matchMedia();
 
@@ -49,14 +50,14 @@ export default function WorkProcess() {
         timeline.to(
           card,
           { yPercent: 0, ease: 'none', duration: 0.85, force3D: true },
-          stepStart
+          stepStart,
         );
 
         if (prevBody) {
           timeline.to(
             prevBody,
             { opacity: 0.25, ease: 'none', duration: 0.85 },
-            stepStart
+            stepStart,
           );
         }
 
@@ -70,12 +71,12 @@ export default function WorkProcess() {
 
     mm.add(
       '(min-width: 768px) and (min-height: 651px) and (prefers-reduced-motion: no-preference)',
-      () => setupPinnedDeck('top 125px', 520, 240)
+      () => setupPinnedDeck('top 125px', 520, 240),
     );
 
     mm.add(
       '(max-width: 767.98px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)',
-      () => setupPinnedDeck('top 88px', 380, 160)
+      () => setupPinnedDeck('top 88px', 380, 160),
     );
 
     ScrollTrigger.refresh();
@@ -84,7 +85,9 @@ export default function WorkProcess() {
       mm.revert();
       stack.classList.remove('is-pinned-deck');
     };
-  }, []);
+  }, [steps]);
+
+  if (!steps || steps.length === 0) return null;
 
   return (
     <section className="renvia-work-sec pt-115 pb-85">
@@ -93,17 +96,17 @@ export default function WorkProcess() {
           <div className="col-lg-8">
             <SectionTitle
               className="text-center mb-55"
-              label="Our Approach"
+              label={content?.approachLabel || 'Our Approach'}
               before
-              title="A Disciplined Path From Discovery to Handover"
+              title={content?.approachTitle || 'A Disciplined Path From Discovery to Handover'}
             />
           </div>
         </div>
 
-        <div className="wp-stack" ref={stackRef} style={{ '--n': workSteps.length }}>
+        <div className="wp-stack" ref={stackRef} style={{ '--n': steps.length }}>
           <div className="wp-viewport">
-            {workSteps.map(({ step, eyebrow, title, text, image }, i) => (
-              <article key={step} className="wp-card" style={{ '--i': i }}>
+            {steps.map(({ id, step, eyebrow, title, text, image }, i) => (
+              <article key={id || step} className="wp-card" style={{ '--i': i }}>
                 <div className="wp-inner">
                   <div className="wp-tab">
                     <b>{step}</b>
@@ -117,7 +120,11 @@ export default function WorkProcess() {
                     </div>
                     <div className="wp-media">
                       <div className="wp-frame">
-                        <img src={image} alt={title} />
+                        <img
+                          src={resolveMediaUrl(image) || FALLBACK_IMAGE_SRC}
+                          alt={title}
+                          onError={handleImageError}
+                        />
                       </div>
                     </div>
                   </div>

@@ -298,6 +298,114 @@
   }
 }
 
+/* Multi-service category included pills & blocks */
+.sd-cat-included {
+  padding: 22px 24px;
+  border-radius: 22px;
+  background-color: var(--gray-color, #F5F7FA);
+  border: 1px solid var(--border-color);
+}
+
+.sd-cat-included__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sd-cat-included__eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--heading-color);
+  letter-spacing: 0.01em;
+}
+
+.sd-cat-included__count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(22, 140, 140, 0.12);
+  color: var(--primary-color);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sd-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sd-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background-color: var(--white-color);
+  border: 1px solid var(--border-color);
+  color: var(--heading-color);
+  font-family: var(--body-font);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.sd-cat-pill__num {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.sd-cat-pill:hover,
+.sd-cat-pill.is-active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--white-color);
+}
+
+.sd-cat-pill:hover .sd-cat-pill__num,
+.sd-cat-pill.is-active .sd-cat-pill__num {
+  color: var(--white-color);
+}
+
+.sd-service-block {
+  scroll-margin-top: 110px;
+}
+
+.sd-service-block--divided {
+  padding-bottom: 52px;
+  margin-bottom: 52px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+@media (max-width: 767.98px) {
+  .sd-cat-included {
+    padding: 18px 16px;
+  }
+
+  .sd-cat-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .sd-cat-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sd-cat-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 991.98px) {
   .sd-overview.pt-110 {
     padding-top: 64px;

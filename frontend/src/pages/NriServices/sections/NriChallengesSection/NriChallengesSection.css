@@ -1,0 +1,439 @@
+/* NriChallengesSection: Flicker-free 3D showcase with smooth hover background crossfade */
+/* Scoped strictly inside .sc without touching global styles. */
+
+.sc {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(70px, 9vw, 118px) 0 clamp(80px, 10vw, 128px);
+  background-color: #eaf1f8;
+}
+
+.sc__bg-stack {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sc__bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+
+.sc__bg-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sc__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Light subtle veil so the background photo & card-hover crossfade stay clearly visible */
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(244, 248, 252, 0.36) 28%,
+      rgba(232, 240, 249, 0.22) 65%,
+      rgba(226, 236, 246, 0.4) 100%
+    );
+}
+
+.sc__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.sc__head {
+  max-width: 760px;
+  margin: 0 auto clamp(24px, 4vw, 48px);
+  padding: 0 20px;
+  text-align: center;
+}
+
+.sc__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(22, 140, 140, 0.12);
+  color: var(--primary-color, #168c8c);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sc__lead {
+  max-width: 700px;
+  margin: 16px auto 0;
+  color: var(--heading-color, #142d4e);
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.sc__stage {
+  box-sizing: border-box;
+  container-type: inline-size;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.sc__scene {
+  position: relative;
+  height: clamp(540px, 56cqw, 660px);
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+/* ============ Card shell: steady 3D pose hit-box so hover never slips or flickers ============ */
+.sc-card {
+  position: absolute;
+  display: flex;
+  z-index: var(--z, 1);
+  color: #f4f8fc;
+  transform: var(--pose);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sc-card:hover,
+.sc-card:focus-within {
+  z-index: 8;
+}
+
+.sc-card--left {
+  --z: 1;
+  --pose: translate3d(0, 0, 0) rotateX(6deg) rotateY(24deg) rotateZ(-7deg);
+  left: 7.5cqw;
+  top: 16%;
+  width: clamp(235px, 29cqw, 340px);
+  aspect-ratio: 5 / 6.6;
+}
+
+.sc-card--right {
+  --z: 2;
+  --pose: translate3d(0, 0, 0) rotateX(6deg) rotateY(-24deg) rotateZ(8deg);
+  right: 7.5cqw;
+  top: 8%;
+  width: clamp(235px, 29cqw, 340px);
+  aspect-ratio: 5 / 6.6;
+}
+
+.sc-card--center {
+  --z: 3;
+  --pose: translate3d(-50%, 0, 60px) rotateY(-4deg) rotateZ(-1.5deg);
+  left: 50%;
+  top: 4%;
+  width: clamp(260px, 34cqw, 380px);
+  aspect-ratio: 1 / 1.28;
+}
+
+/* ============ Card body: smooth hover lift inside stable parent hit-box ============ */
+.sc-card__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: clamp(16px, 1.9cqw, 22px);
+  border-radius: clamp(22px, 2.4cqw, 30px);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sc-card:hover .sc-card__body,
+.sc-card:focus-within .sc-card__body {
+  transform: translate3d(0, -10px, 0) scale(1.02);
+  border-color: rgba(77, 212, 207, 0.55);
+}
+
+.sc-card__body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 38%);
+  pointer-events: none;
+}
+
+.sc-card--left .sc-card__body,
+.sc-card--right .sc-card__body {
+  background: linear-gradient(
+    155deg,
+    rgba(24, 54, 92, 0.9) 0%,
+    rgba(12, 30, 54, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 36px 64px -28px rgba(14, 34, 59, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.sc-card--left .sc-card__body {
+  padding-right: clamp(32px, 5.4cqw, 62px);
+}
+
+.sc-card--right .sc-card__body {
+  padding-left: clamp(32px, 5.4cqw, 62px);
+}
+
+.sc-card--center .sc-card__body {
+  background: linear-gradient(
+    155deg,
+    rgba(20, 45, 78, 0.94) 0%,
+    rgba(10, 26, 48, 0.98) 100%
+  );
+  border: 1px solid rgba(77, 212, 207, 0.32);
+  box-shadow:
+    0 42px 72px -28px rgba(14, 34, 59, 0.62),
+    0 16px 36px -16px rgba(22, 140, 140, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.sc-card--center .sc-card__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(85% 55% at 50% 108%, rgba(22, 140, 140, 0.65) 0%, rgba(22, 140, 140, 0) 70%),
+    radial-gradient(60% 40% at 100% 0%, rgba(77, 212, 207, 0.18) 0%, rgba(77, 212, 207, 0) 70%);
+  pointer-events: none;
+}
+
+.sc-card__body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ Card typography ============ */
+.sc-card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--primary-color, #168c8c);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+.sc-card__icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.sc-card__title {
+  margin: 4px 0 0;
+  font-size: clamp(14.5px, 1.45cqw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.28;
+  color: #4dd4cf;
+}
+
+.sc-card__text {
+  margin: 0;
+  font-size: clamp(12.5px, 1.15cqw, 14.5px);
+  line-height: 1.52;
+  color: rgba(244, 248, 252, 0.86);
+}
+
+.sc-card__extra {
+  margin-top: auto;
+}
+
+/* ============ Large photo previews inside cards ============ */
+.sc-media-box {
+  position: relative;
+  height: clamp(148px, 15.5cqw, 188px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0e223b;
+}
+
+.sc-media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sc-media-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 34, 59, 0.05) 35%, rgba(10, 24, 44, 0.82) 100%);
+}
+
+.sc-media-box__tag {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  z-index: 1;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.sc-center-media {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(77, 212, 207, 0.25);
+  background: rgba(8, 21, 39, 0.68);
+}
+
+.sc-center-media__img {
+  height: clamp(156px, 16.5cqw, 198px);
+  overflow: hidden;
+}
+
+.sc-center-media__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sc-center-media__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  color: rgba(244, 248, 252, 0.88);
+}
+
+.sc-center-media__meta .is-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sc-center-media__meta .is-done::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5be8b0;
+  box-shadow: 0 0 10px rgba(91, 232, 176, 0.85);
+}
+
+/* ============ Centered Bottom CTA ============ */
+.sc__bottom-cta {
+  margin-top: clamp(18px, 3vw, 34px);
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+/* ============ Tablet ============ */
+@media (max-width: 991.98px) {
+  .sc-card--left .sc-card__extra,
+  .sc-card--right .sc-card__extra {
+    display: none;
+  }
+
+  .sc-card--center {
+    aspect-ratio: 1 / 1.5;
+  }
+}
+
+/* ============ Mobile ============ */
+@media (max-width: 767.98px) {
+  .sc__scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    perspective: none;
+    padding-top: 8px;
+  }
+
+  .sc-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 380px);
+    aspect-ratio: auto;
+  }
+
+  .sc-card + .sc-card {
+    margin-top: -26px;
+  }
+
+  .sc-card--left {
+    order: 1;
+    --z: 1;
+    --pose: rotate(-2.5deg);
+    --pose-hover: translateY(-6px) rotate(0deg);
+  }
+
+  .sc-card--center {
+    order: 2;
+    --z: 2;
+    --pose: rotate(1.8deg);
+    --pose-hover: translateY(-6px) rotate(0deg);
+  }
+
+  .sc-card--right {
+    order: 3;
+    --z: 3;
+    --pose: rotate(-1.5deg);
+    --pose-hover: translateY(-6px) rotate(0deg);
+  }
+
+  .sc-card--left .sc-card__body,
+  .sc-card--center .sc-card__body,
+  .sc-card--right .sc-card__body {
+    padding: 20px 20px 46px;
+  }
+
+  .sc-card--left .sc-card__extra,
+  .sc-card--right .sc-card__extra {
+    display: block;
+  }
+
+  .sc-card__title {
+    font-size: 16px;
+  }
+
+  .sc-card__text {
+    font-size: 14px;
+  }
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  .sc-card,
+  .sc__bg-layer {
+    transition: none;
+  }
+}

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
-import background from '../../../../assets/images/home/bg/how-it-works-bg.jpg';
-import { howItWorksSteps } from '../../../../data/home';
+import { resolveMediaUrl } from '../../../../services/api';
 import { bgImage } from '../../../../utils/bgImage';
 import './HowItWorksSection.css';
 
@@ -70,11 +69,14 @@ const STEP_ICONS = {
   ),
 };
 
-export default function HowItWorksSection() {
+export default function HowItWorksSection({ content, steps = [] }) {
   const sectionRef = useRef(null);
 
   // Steps that scroll into view drop one by one; their content follows the icons
   useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl || steps.length === 0) return undefined;
+
     let nextSlot = 0;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -96,34 +98,48 @@ export default function HowItWorksSection() {
       { threshold: 0.35 },
     );
 
-    sectionRef.current.querySelectorAll('.home-how-step').forEach((el) => observer.observe(el));
+    sectionEl.querySelectorAll('.home-how-step').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [steps]);
+
+  if (!content || steps.length === 0) return null;
+
+  const bgUrl = resolveMediaUrl(content.howBgImage);
 
   return (
-    <section ref={sectionRef} className="home-how-it-works bg_cover pt-105 pb-80" style={bgImage(background)}>
+    <section
+      ref={sectionRef}
+      className="home-how-it-works bg_cover pt-105 pb-80"
+      style={bgUrl ? bgImage(bgUrl) : undefined}
+    >
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-lg-8">
             <div className="home-how-header text-center mb-60">
               <span className="home-how-eyebrow" data-aos="fade-down" data-aos-duration="900">
-                How it works
+                {content.howEyebrow}
               </span>
-              <h2 className="home-how-title text-anm">How We Care for Your Properties</h2>
-              <p className="home-how-subtitle">
-                From the first agreement to renewal, here&apos;s what we do for you.
-              </p>
+              <h2 className="home-how-title text-anm">{content.howTitle}</h2>
+              <p className="home-how-subtitle">{content.howSubtitle}</p>
             </div>
           </div>
         </div>
 
         <div className="row justify-content-center">
-          {howItWorksSteps.map(({ id, step, title, desc, icon }) => (
+          {steps.map(({ id, step, title, desc, icon }) => (
             <div className="col-lg-3 col-sm-6 home-how-col" key={id}>
               <div className="home-how-step">
                 <div className="home-how-circle">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    {STEP_ICONS[icon]}
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    {STEP_ICONS[icon] || STEP_ICONS.contract}
                   </svg>
                 </div>
                 <div className="home-how-content">

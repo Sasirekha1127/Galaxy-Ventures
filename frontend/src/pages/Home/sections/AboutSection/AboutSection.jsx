@@ -1,31 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ThemeButton from '../../../../components/common/ThemeButton/ThemeButton';
-import image1 from '../../../../assets/images/home/about/about-img1.jpg';
 import useInView from '../../../../hooks/useInView';
 import { PATHS } from '../../../../routes/paths';
+import { resolveMediaUrl } from '../../../../services/api';
+import { FALLBACK_IMAGE_SRC, handleImageError } from '../../../../utils/imageFallback';
 import './AboutSection.css';
 
-const PILLARS = [
-  {
-    no: '01',
-    title: 'Legal & Document Care',
-    text: 'Legal opinions, due diligence, document recovery, and legal representation.',
-  },
-  {
-    no: '02',
-    title: 'Site & Tenancy Oversight',
-    text: 'Periodic photo visits, tenant screening, rental collection, maintenance, and compound walls.',
-  },
-];
-
-const TITLE_WORDS = ['Complete', 'Care', 'For', 'Every', 'Property'];
-const TARGET_COUNT = 9;
-
-export default function AboutSection() {
+export default function AboutSection({ content }) {
   const [ref, inView] = useInView(0.15);
   const [count, setCount] = useState(0);
   const tiltRef = useRef(null);
+
+  const targetCount = Number(content?.aboutBadgeCount ?? 9);
+  const titleWords = String(content?.aboutTitle || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const pillars = content?.aboutPillars || [];
+  const imageUrl = resolveMediaUrl(content?.aboutImage);
 
   /* Count-up for the badge number */
   useEffect(() => {
@@ -33,7 +26,7 @@ export default function AboutSection() {
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduce) {
-      setCount(TARGET_COUNT);
+      setCount(targetCount);
       return undefined;
     }
 
@@ -44,12 +37,12 @@ export default function AboutSection() {
 
     const tick = (now) => {
       const t = Math.min(Math.max((now - start - delay) / duration, 0), 1);
-      setCount(Math.round(t * TARGET_COUNT));
+      setCount(Math.round(t * targetCount));
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView]);
+  }, [inView, targetCount]);
 
   /* 3D tilt on photo */
   const handleMove = (event) => {
@@ -68,6 +61,8 @@ export default function AboutSection() {
     el.style.setProperty('--ry', '0deg');
     el.style.setProperty('--rx', '0deg');
   };
+
+  if (!content) return null;
 
   return (
     <section ref={ref} className={`hm-about pt-110 pb-115${inView ? ' is-in' : ''}`}>
@@ -92,8 +87,9 @@ export default function AboutSection() {
               <div className="hm-about__photo">
                 <div className="hm-about__photo-inner">
                   <img
-                    src={image1}
-                    alt="Well-maintained modern residential home and landscaped courtyard"
+                    src={imageUrl || FALLBACK_IMAGE_SRC}
+                    alt={content.aboutTitle || 'Galaxy Ventures managed property'}
+                    onError={handleImageError}
                   />
                   <span className="hm-about__sweep" aria-hidden="true" />
                 </div>
@@ -116,8 +112,10 @@ export default function AboutSection() {
                   </svg>
                 </span>
                 <div>
-                  <strong>{count} Core Services</strong>
-                  <span>Under One Roof</span>
+                  <strong>
+                    {count} {content.aboutBadgeLabel}
+                  </strong>
+                  <span>{content.aboutBadgeSublabel}</span>
                 </div>
               </div>
             </div>
@@ -128,14 +126,14 @@ export default function AboutSection() {
             <div className="hm-about__content">
               <div className="hm-about__eyebrow hm-about__rise" style={{ '--i': 0 }}>
                 <span className="hm-about__eyebrow-line" aria-hidden="true" />
-                <span>About Galaxy Ventures</span>
+                <span>{content.aboutEyebrow}</span>
               </div>
 
-              <h2 className="hm-about__title" aria-label="Complete Care For Every Property">
-                {TITLE_WORDS.map((word, idx) => {
-                  const isLast = idx === TITLE_WORDS.length - 1;
+              <h2 className="hm-about__title" aria-label={content.aboutTitle}>
+                {titleWords.map((word, idx) => {
+                  const isLast = idx === titleWords.length - 1;
                   return (
-                    <span className="hm-about__word" aria-hidden="true" key={word}>
+                    <span className="hm-about__word" aria-hidden="true" key={`${word}-${idx}`}>
                       <span
                         className={`hm-about__word-in${isLast ? ' hm-about__word-in--accent' : ''}`}
                         style={{ '--w': idx }}
@@ -148,19 +146,12 @@ export default function AboutSection() {
               </h2>
 
               <p className="hm-about__lead hm-about__blur" style={{ '--i': 0 }}>
-                Managing a residential home, apartment, commercial unit, or open plot takes steady
-                on-ground attention. Galaxy Ventures handles legal verification, periodic site
-                visits, tenant care, maintenance, and boundary protection under one accountable
-                team.
+                {content.aboutLead}
               </p>
 
               <div className="hm-about__pillars">
-                {PILLARS.map(({ no, title, text }, idx) => (
-                  <article
-                    className="hm-about__pillar"
-                    style={{ '--p': idx }}
-                    key={no}
-                  >
+                {pillars.map(({ no, title, text }, idx) => (
+                  <article className="hm-about__pillar" style={{ '--p': idx }} key={no || idx}>
                     <div className="hm-about__pillar-head">
                       <span className="hm-about__pillar-no">{no}</span>
                       <h3>{title}</h3>
@@ -171,11 +162,11 @@ export default function AboutSection() {
               </div>
 
               <div className="hm-about__actions hm-about__pop">
-                <ThemeButton to={PATHS.about} icon="far fa-arrow-right">
-                  Know More
+                <ThemeButton to={content.aboutCtaLink || PATHS.about} icon="far fa-arrow-right">
+                  {content.aboutCtaText || 'Know More'}
                 </ThemeButton>
-                <Link to={PATHS.services} className="hm-about__link">
-                  <span>View 9 Services</span>
+                <Link to={content.aboutSecondaryCtaLink || PATHS.services} className="hm-about__link">
+                  <span>{content.aboutSecondaryCtaText || 'View 9 Services'}</span>
                   <i className="far fa-arrow-right" aria-hidden="true" />
                 </Link>
               </div>

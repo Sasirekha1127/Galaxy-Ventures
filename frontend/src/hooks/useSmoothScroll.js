@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { ScrollSmoother, ScrollTrigger } from '../utils/gsap';
 
 function scrollPageToTop() {
@@ -15,6 +15,8 @@ function scrollPageToTop() {
 }
 
 export default function useSmoothScroll(pathname, locationKey) {
+  const initialContentSettledRef = useRef(false);
+
   useLayoutEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
@@ -23,8 +25,9 @@ export default function useSmoothScroll(pathname, locationKey) {
     return () => smoother.kill();
   }, []);
 
-  // Every navigation (including clicking links to the current route) starts at the top.
+  // Every navigation or reload begins cleanly at the top, including after initial data mounts.
   useLayoutEffect(() => {
+    initialContentSettledRef.current = false;
     scrollPageToTop();
   }, [pathname, locationKey]);
 
@@ -34,7 +37,26 @@ export default function useSmoothScroll(pathname, locationKey) {
       ScrollTrigger.refresh();
       scrollPageToTop();
     });
-    return () => window.cancelAnimationFrame(rafId);
+
+    const onWindowLoad = () => scrollPageToTop();
+    const onContentReady = () => {
+      if (!initialContentSettledRef.current) {
+        initialContentSettledRef.current = true;
+        window.requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          scrollPageToTop();
+        });
+      }
+    };
+
+    window.addEventListener('load', onWindowLoad, { once: true });
+    window.addEventListener('gv:content-ready', onContentReady);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('load', onWindowLoad);
+      window.removeEventListener('gv:content-ready', onContentReady);
+    };
   }, [pathname, locationKey]);
 }
 

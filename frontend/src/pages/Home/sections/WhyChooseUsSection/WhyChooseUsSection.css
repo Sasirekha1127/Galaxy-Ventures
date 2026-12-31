@@ -23,6 +23,9 @@
   box-shadow: 6px 6px 0 var(--heading-color);
   opacity: 0;
   transform: perspective(500px) rotateY(0deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
   transition: transform 0.7s ease;
 }
 

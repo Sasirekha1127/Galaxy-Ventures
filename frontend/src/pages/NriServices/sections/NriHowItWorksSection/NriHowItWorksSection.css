@@ -1,0 +1,464 @@
+/* How It Works — Pinned Paper Sticky-Note Zigzag Infographic */
+
+.nri-pin-sec {
+  position: relative;
+  overflow-x: clip;
+  background-color: #fbfcfd;
+  /* Crisp faint ruled editorial paper lines matching reference backdrop */
+  background-image:
+    radial-gradient(65% 45% at 50% 50%, rgba(255, 255, 255, 0.55), transparent 80%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 29px,
+      rgba(20, 45, 78, 0.048) 30px
+    );
+}
+
+.nri-pin-board {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 16px 36px;
+}
+
+.nri-pin-board__path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.nri-pin-board__mobile-path {
+  display: none;
+}
+
+.nri-pin-list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Alternating left / right rows with crisp overlap balance matching reference flow */
+.nri-pin-row {
+  display: flex;
+  width: 100%;
+}
+
+.nri-pin-row--left {
+  justify-content: flex-start;
+  padding-left: 2%;
+}
+
+.nri-pin-row--right {
+  justify-content: flex-end;
+  padding-right: 2%;
+}
+
+.nri-pin-row--step-2 {
+  margin-top: -115px;
+}
+
+.nri-pin-row--step-3 {
+  margin-top: -50px;
+  padding-left: 4%;
+}
+
+.nri-pin-row--step-4 {
+  margin-top: -105px;
+  padding-right: 1%;
+}
+
+.nri-pin-row--step-5 {
+  margin-top: -55px;
+  padding-left: 2.5%;
+}
+
+.nri-pin-row--step-6 {
+  margin-top: -110px;
+  padding-right: 2%;
+}
+
+/* ============ White Matte Floating Paper Card ============ */
+/* Default visible (opacity: 1) so notes can never remain hidden during fast scroll or anchor jumps */
+.nri-pin-note {
+  position: relative;
+  width: clamp(275px, 37vw, 338px);
+  padding: 28px 16px 16px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(20, 45, 78, 0.06);
+  box-shadow:
+    0 26px 48px -16px rgba(15, 23, 42, 0.14),
+    0 10px 20px -8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  opacity: 1;
+  transform: rotate(var(--note-tilt, 0deg));
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.nri-pin-note.is-visible {
+  animation: nri-note-settle 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes nri-note-settle {
+  from {
+    transform: translateY(18px) scale(0.97) rotate(var(--note-tilt, 0deg));
+  }
+  to {
+    transform: translateY(0) scale(1) rotate(var(--note-tilt, 0deg));
+  }
+}
+
+.nri-pin-note:hover {
+  transform: translateY(-4px) rotate(var(--note-hover-tilt, 0deg));
+  box-shadow:
+    0 32px 56px -16px rgba(15, 23, 42, 0.18),
+    0 12px 24px -8px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+/* Signature organic sticky-note tilts */
+.nri-pin-row--step-1 .nri-pin-note {
+  --note-tilt: 6.2deg;
+  --note-hover-tilt: 4deg;
+}
+
+.nri-pin-row--step-2 .nri-pin-note {
+  --note-tilt: -5.4deg;
+  --note-hover-tilt: -3.4deg;
+}
+
+.nri-pin-row--step-3 .nri-pin-note {
+  --note-tilt: 6.8deg;
+  --note-hover-tilt: 4.5deg;
+}
+
+.nri-pin-row--step-4 .nri-pin-note {
+  --note-tilt: -4.8deg;
+  --note-hover-tilt: -2.8deg;
+}
+
+.nri-pin-row--step-5 .nri-pin-note {
+  --note-tilt: 6deg;
+  --note-hover-tilt: 3.8deg;
+}
+
+.nri-pin-row--step-6 .nri-pin-note {
+  --note-tilt: -5.6deg;
+  --note-hover-tilt: -3.6deg;
+}
+
+/* ============ Inner Pastel Insert Pad ============ */
+.nri-pin-note__pad {
+  border-radius: 15px;
+  padding: 18px 20px 22px;
+  min-height: 175px;
+}
+
+.nri-pin-note--peach .nri-pin-note__pad {
+  background: linear-gradient(155deg, #fff3eb 0%, #fde9dc 100%);
+}
+
+.nri-pin-note--blue .nri-pin-note__pad {
+  background: linear-gradient(155deg, #edf3ff 0%, #e1eafe 100%);
+}
+
+.nri-pin-note--lavender .nri-pin-note__pad {
+  background: linear-gradient(155deg, #f6eefe 0%, #ece0fd 100%);
+}
+
+.nri-pin-note--purple .nri-pin-note__pad {
+  background: linear-gradient(155deg, #f3e9fe 0%, #e8d8fd 100%);
+}
+
+.nri-pin-note__num {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.nri-pin-note--peach .nri-pin-note__num {
+  color: #c96c3b;
+}
+
+.nri-pin-note--blue .nri-pin-note__num {
+  color: #4265c9;
+}
+
+.nri-pin-note--lavender .nri-pin-note__num {
+  color: #824cd1;
+}
+
+.nri-pin-note--purple .nri-pin-note__num {
+  color: #773fd1;
+}
+
+.nri-pin-note__title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #161c26;
+}
+
+.nri-pin-note__desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #5b6370;
+}
+
+/* ============ 3D Colorful Push Pin ============ */
+.nri-pushpin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 30px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.nri-pushpin__shadow {
+  position: absolute;
+  top: 12px;
+  left: 7px;
+  width: 22px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 23, 42, 0.28), rgba(15, 23, 42, 0));
+  transform: rotate(22deg);
+}
+
+.nri-pushpin__base {
+  position: absolute;
+  bottom: 2px;
+  left: 5px;
+  width: 18px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--pin-mid), var(--pin-dark));
+  box-shadow: 0 2px 3px rgba(15, 23, 42, 0.28);
+}
+
+.nri-pushpin__neck {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--pin-dark), var(--pin-mid) 55%, var(--pin-dark));
+}
+
+.nri-pushpin__head {
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 22px;
+  height: 17px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(150deg, var(--pin-light) 0%, var(--pin-mid) 58%, var(--pin-dark) 100%);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.7),
+    0 3px 5px rgba(15, 23, 42, 0.24);
+}
+
+.nri-pin-note--peach .nri-pushpin {
+  --pin-light: #ff8e62;
+  --pin-mid: #ee5c2b;
+  --pin-dark: #b6360f;
+}
+
+.nri-pin-note--blue .nri-pushpin {
+  --pin-light: #6d95ff;
+  --pin-mid: #2f5cf0;
+  --pin-dark: #1937a8;
+}
+
+.nri-pin-note--lavender .nri-pushpin {
+  --pin-light: #a577ff;
+  --pin-mid: #743ae8;
+  --pin-dark: #4c1cb3;
+}
+
+.nri-pin-note--purple .nri-pushpin {
+  --pin-light: #aa7eff;
+  --pin-mid: #7a42ec;
+  --pin-dark: #511db5;
+}
+
+/* ============ Tablet (768px - 991px) ============ */
+@media (max-width: 991.98px) {
+  .nri-pin-row--step-2,
+  .nri-pin-row--step-3,
+  .nri-pin-row--step-4,
+  .nri-pin-row--step-5,
+  .nri-pin-row--step-6 {
+    margin-top: -54px;
+  }
+
+  .nri-pin-note {
+    width: clamp(255px, 43vw, 310px);
+  }
+}
+
+/* ============ Mobile (< 768px): Alternating staggered vertical stack + dotted path ============ */
+@media (max-width: 767.98px) {
+  .nri-pin-board {
+    padding: 12px 6px 24px;
+  }
+
+  .nri-pin-board__path {
+    display: none;
+  }
+
+  .nri-pin-board__mobile-path {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .nri-pin-list {
+    gap: 26px;
+  }
+
+  .nri-pin-row--left,
+  .nri-pin-row--right,
+  .nri-pin-row--step-2,
+  .nri-pin-row--step-3,
+  .nri-pin-row--step-4,
+  .nri-pin-row--step-5,
+  .nri-pin-row--step-6 {
+    margin-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .nri-pin-note {
+    width: min(86%, 320px);
+    padding: 26px 14px 14px;
+  }
+
+  .nri-pin-row--step-1 .nri-pin-note { --note-tilt: 3deg; --note-hover-tilt: 1.5deg; }
+  .nri-pin-row--step-2 .nri-pin-note { --note-tilt: -2.8deg; --note-hover-tilt: -1.4deg; }
+  .nri-pin-row--step-3 .nri-pin-note { --note-tilt: 3deg; --note-hover-tilt: 1.5deg; }
+  .nri-pin-row--step-4 .nri-pin-note { --note-tilt: -2.6deg; --note-hover-tilt: -1.2deg; }
+  .nri-pin-row--step-5 .nri-pin-note { --note-tilt: 2.8deg; --note-hover-tilt: 1.4deg; }
+  .nri-pin-row--step-6 .nri-pin-note { --note-tilt: -2.8deg; --note-hover-tilt: -1.4deg; }
+
+  .nri-pin-note__pad {
+    min-height: 150px;
+    padding: 16px 18px 18px;
+  }
+
+  .nri-pin-note__title {
+    font-size: 18px;
+  }
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  .nri-pin-note {
+    opacity: 1;
+    transform: rotate(var(--note-tilt, 0deg));
+    transition: none;
+  }
+}
+
+/* ============ Animations (always visible by default so text/pins never vanish) ============ */
+@media (prefers-reduced-motion: no-preference) {
+  .nri-pin-note {
+    transform-origin: 50% 0;
+  }
+
+  .nri-pin-note.is-visible {
+    animation:
+      nri-note-enter 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) var(--reveal-delay, 0ms) backwards,
+      nri-sway 5s ease-in-out calc(var(--reveal-delay, 0ms) + 0.9s) infinite;
+  }
+
+  .nri-pin-note.is-visible:hover {
+    animation-play-state: running, paused;
+  }
+
+  .nri-pin-note.is-visible .nri-pushpin {
+    animation: nri-pin-drop 0.55s cubic-bezier(0.34, 1.6, 0.64, 1)
+      calc(var(--reveal-delay, 0ms) + 0.25s) backwards;
+  }
+
+  .nri-pin-note.is-visible .nri-pin-note__num {
+    animation: nri-text-rise 0.45s ease calc(var(--reveal-delay, 0ms) + 0.15s) backwards;
+  }
+
+  .nri-pin-note.is-visible .nri-pin-note__title {
+    animation: nri-text-rise 0.45s ease calc(var(--reveal-delay, 0ms) + 0.25s) backwards;
+  }
+
+  .nri-pin-note.is-visible .nri-pin-note__desc {
+    animation: nri-text-rise 0.45s ease calc(var(--reveal-delay, 0ms) + 0.35s) backwards;
+  }
+
+  /* Dotted path motion */
+  .nri-pin-board__path path {
+    animation: nri-dash 1.2s linear infinite;
+  }
+  .nri-pin-board__mobile-path path {
+    animation: nri-dash-mobile 1.2s linear infinite;
+  }
+}
+
+@keyframes nri-note-enter {
+  from {
+    transform: translate(-36px, 28px) scale(0.95) rotate(calc(var(--note-tilt, 0deg) * 1.6));
+  }
+  to {
+    transform: translate(0, 0) scale(1) rotate(var(--note-tilt, 0deg));
+  }
+}
+
+@keyframes nri-text-rise {
+  from {
+    opacity: 0.25;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nri-sway {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  50% { rotate: 1.2deg; translate: 0 -5px; }
+}
+
+@keyframes nri-pin-drop {
+  from { opacity: 0.3; transform: translateX(-50%) translateY(-28px) scale(1.4); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+@keyframes nri-dash {
+  to { stroke-dashoffset: -13; }
+}
+
+@keyframes nri-dash-mobile {
+  to { stroke-dashoffset: -11; }
+}
